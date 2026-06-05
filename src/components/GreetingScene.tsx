@@ -156,7 +156,7 @@ export function GreetingScene() {
       </div>
 
       {/* --- MOBILE VERSION --- */}
-      <div className="flex md:hidden relative w-full min-h-screen items-end pb-24">
+      <div className="flex md:hidden relative w-full min-h-screen items-end pb-12">
         <div className="absolute inset-0 z-0">
           <Image
             src={mobileHeroImage}
