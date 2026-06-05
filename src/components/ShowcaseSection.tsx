@@ -50,12 +50,16 @@ export function ShowcaseSection() {
       {/* Main Heading Container */}
       <div className="relative z-20 flex flex-col items-center text-center px-6 w-full max-w-screen-2xl">
         <div className="relative w-full select-none">
-          {/* Main Heading: Now Solid and Boldly Visible */}
+          {/* Main Heading: Now with Masked Image Effect */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
-            className="text-[#050505] text-[14vw] md:text-[11vw] lg:text-[12vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center transition-all duration-1000 select-none"
+            className="text-transparent bg-clip-text bg-cover bg-center text-[14vw] md:text-[11vw] lg:text-[12vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center transition-all duration-1000 select-none"
+            style={{ 
+              backgroundImage: `url('${slides[currentIndex]}')`,
+              WebkitBackgroundClip: 'text',
+            }}
           >
             PODCAST <br />
             WITH SHYAM
