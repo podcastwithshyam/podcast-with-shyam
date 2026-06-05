@@ -30,11 +30,6 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
-          {/* Logo / Brand (Visible on Mobile) */}
-          <div className="md:hidden">
-            <span className="text-white font-black tracking-tighter text-xl uppercase">Hélo<span className="text-primary">.</span></span>
-          </div>
-
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-6 lg:gap-12">
             {navLinks.map((link) => (
@@ -51,7 +46,7 @@ export function GreetingScene() {
           {/* Mobile Menu Trigger */}
           <button 
             onClick={toggleMenu}
-            className="md:hidden text-white/70 hover:text-white transition-colors"
+            className="md:hidden ml-auto text-white/70 hover:text-white transition-colors"
             aria-label="Toggle Menu"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
