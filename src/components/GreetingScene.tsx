@@ -23,8 +23,6 @@ export function GreetingScene() {
           unoptimized={heroImage.imageUrl.startsWith('/')}
           data-ai-hint="portrait man"
         />
-        {/* Subtle vignette for depth */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent z-10" />
       </div>
 
       {/* Content Container */}
@@ -44,15 +42,13 @@ export function GreetingScene() {
 
           {/* Editorial Headline */}
           <div className="space-y-4">
-            <h1 className="text-white text-6xl md:text-8xl lg:text-[7rem] font-[800] tracking-[-0.05em] leading-[0.85] drop-shadow-2xl uppercase">
-              Build.<br />
-              Evolve.<br />
-              Think.<br />
-              Grow<span className="text-primary">.</span>
+            <h1 className="text-white text-4xl md:text-5xl lg:text-[4.5rem] font-[800] tracking-[-0.04em] leading-[1.1] drop-shadow-2xl uppercase">
+              Master the science <br />
+              of human growth<span className="text-primary">.</span>
             </h1>
             
-            <p className="text-white/60 text-sm md:text-lg font-medium max-w-[380px] leading-relaxed drop-shadow-md">
-              Science-backed conversations on performance, mindset and personal growth.
+            <p className="text-white/60 text-sm md:text-lg font-medium max-w-[480px] leading-relaxed drop-shadow-md">
+              Actionable conversations on high performance, mindset shifting, and the biology of personal evolution.
             </p>
           </div>
 
