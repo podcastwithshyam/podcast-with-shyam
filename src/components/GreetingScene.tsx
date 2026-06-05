@@ -110,14 +110,14 @@ export function GreetingScene() {
 
           <div className="flex flex-col items-center gap-4">
             <Button 
-              className="w-full bg-white text-black rounded-full h-14 text-sm font-bold shadow-2xl"
+              className="bg-white text-black rounded-full px-10 h-12 text-[13px] font-bold shadow-2xl transition-all active:scale-95 border-none"
             >
               <Play className="w-4 h-4 fill-current mr-2" />
               Listen Now
             </Button>
-            <button className="flex items-center gap-2 text-white/70 font-bold text-[11px] uppercase tracking-[0.1em]">
+            <button className="flex items-center gap-2 text-white/70 hover:text-white font-bold text-[11px] uppercase tracking-[0.1em] transition-colors group">
               Browse Episodes
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         </div>
