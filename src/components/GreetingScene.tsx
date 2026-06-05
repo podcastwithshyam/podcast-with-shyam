@@ -184,11 +184,6 @@ export function GreetingScene() {
               <Play className="w-4 h-4 fill-current mr-2" />
               Listen Now
             </Button>
-            
-            <button className="flex items-center justify-center gap-2 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.15em] transition-colors group">
-              Browse Episodes
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
           </div>
         </div>
       </div>
