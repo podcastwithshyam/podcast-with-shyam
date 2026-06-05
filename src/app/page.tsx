@@ -1,8 +1,10 @@
+
 import { GreetingScene } from "@/components/GreetingScene"
 import { FeaturesMarquee } from "@/components/FeaturesMarquee"
 import { AboutSection } from "@/components/AboutSection"
 import { FoundationSection } from "@/components/FoundationSection"
 import { ShowcaseSection } from "@/components/ShowcaseSection"
+import { FeaturedEpisodes } from "@/components/FeaturedEpisodes"
 
 export default function Home() {
   return (
@@ -11,6 +13,7 @@ export default function Home() {
       <FeaturesMarquee />
       <AboutSection />
       <FoundationSection />
+      <FeaturedEpisodes />
       <ShowcaseSection />
     </main>
   )

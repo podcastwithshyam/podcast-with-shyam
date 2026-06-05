@@ -23,6 +23,36 @@
       "description": "Minimalist zen garden pattern",
       "imageUrl": "https://picsum.photos/seed/hélo2/1200/800",
       "imageHint": "zen garden"
+    },
+    {
+      "id": "episode-1",
+      "description": "Healthcare discussion image",
+      "imageUrl": "https://picsum.photos/seed/ep1/800/450",
+      "imageHint": "doctor hospital"
+    },
+    {
+      "id": "episode-2",
+      "description": "Education discussion image",
+      "imageUrl": "https://picsum.photos/seed/ep2/800/450",
+      "imageHint": "classroom learning"
+    },
+    {
+      "id": "episode-3",
+      "description": "Business discussion image",
+      "imageUrl": "https://picsum.photos/seed/ep3/800/450",
+      "imageHint": "office meeting"
+    },
+    {
+      "id": "episode-4",
+      "description": "Leadership discussion image",
+      "imageUrl": "https://picsum.photos/seed/ep4/800/450",
+      "imageHint": "speaker stage"
+    },
+    {
+      "id": "episode-5",
+      "description": "Governance discussion image",
+      "imageUrl": "https://picsum.photos/seed/ep5/800/450",
+      "imageHint": "government building"
     }
   ]
 }
