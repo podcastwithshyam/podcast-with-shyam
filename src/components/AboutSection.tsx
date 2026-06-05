@@ -48,8 +48,8 @@ const stats = [
 
 export function AboutSection() {
   return (
-    <section className="relative w-full bg-black py-16 lg:py-24 px-8 md:px-16 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto space-y-16">
+    <section className="relative w-full bg-black pt-10 pb-16 lg:pt-16 lg:pb-24 px-8 md:px-16 lg:px-24">
+      <div className="max-w-screen-2xl mx-auto space-y-12">
         
         {/* Top Header Label */}
         <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export function AboutSection() {
             {features.map((feature, idx) => (
               <div 
                 key={idx} 
-                className={`flex items-start gap-6 py-8 ${idx !== features.length - 1 ? 'border-b border-white/5' : ''}`}
+                className={`flex items-start gap-6 py-6 lg:py-8 ${idx !== features.length - 1 ? 'border-b border-white/5' : ''}`}
               >
                 <div className="mt-1 shrink-0">
                   {feature.icon}
