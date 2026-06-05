@@ -106,9 +106,6 @@ export function GreetingScene() {
               conversations. <br />
               That matter<span className="text-primary">.</span>
             </h1>
-            <p className="text-white/60 text-base font-medium max-w-[300px] mx-auto leading-relaxed">
-              Ground-level conversations beyond news debates and noise.
-            </p>
           </div>
 
           <div className="flex flex-col items-center gap-4">
