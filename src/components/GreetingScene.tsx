@@ -25,72 +25,72 @@ export function GreetingScene() {
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20 py-20">
-        <div className="max-w-md space-y-5">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-16 lg:px-24 py-12">
+        <div className="max-w-[320px] space-y-4">
           
           {/* Top Label */}
-          <div className="flex items-center gap-2 animate-in fade-in slide-in-from-top-4 duration-700">
-            <div className="flex items-center gap-1.5 bg-primary/10 border border-primary/20 px-2 py-1 rounded-full backdrop-blur-sm">
-              <Mic2 className="w-3 h-3 text-primary" />
-              <span className="text-[8px] font-bold tracking-widest text-primary uppercase">New Episodes</span>
+          <div className="flex items-center gap-2 animate-in fade-in slide-in-from-top-4 duration-1000">
+            <div className="flex items-center gap-1.5 bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full backdrop-blur-md">
+              <Mic2 className="w-2.5 h-2.5 text-primary" />
+              <span className="text-[7px] font-bold tracking-[0.2em] text-primary uppercase">New Episodes</span>
             </div>
-            <span className="text-[8px] font-medium tracking-[0.2em] text-white uppercase drop-shadow-md">
-              Every Mon & Thu
+            <span className="text-[7px] font-semibold tracking-[0.1em] text-white/60 uppercase">
+              Mon & Thu
             </span>
           </div>
 
           {/* Headline */}
-          <div className="space-y-2 animate-in fade-in slide-in-from-left-8 duration-700 delay-100">
-            <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tighter leading-[0.9] drop-shadow-lg">
+          <div className="space-y-1.5 animate-in fade-in slide-in-from-left-8 duration-1000 delay-100">
+            <h1 className="text-white text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1] drop-shadow-sm">
               Better <br />
               everyday<span className="text-primary">.</span>
             </h1>
-            <div className="w-8 h-0.5 bg-primary/60 rounded-full" />
-            <p className="text-white text-sm md:text-base font-medium max-w-xs leading-relaxed drop-shadow-md">
+            <div className="w-6 h-0.5 bg-primary/40 rounded-full" />
+            <p className="text-white/80 text-[11px] md:text-[12px] font-medium max-w-[240px] leading-relaxed drop-shadow-sm">
               Science-backed conversations on mindset, performance and life.
             </p>
           </div>
 
           {/* Feature Blocks */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
-            <div className="bg-black/20 backdrop-blur-md border border-white/10 p-3 rounded-xl space-y-2 hover:bg-black/30 transition-colors group">
-              <Brain className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-1.5 animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-200">
+            <div className="bg-white/[0.03] backdrop-blur-xl border border-white/5 p-2.5 rounded-lg space-y-1.5 hover:bg-white/[0.06] transition-all group">
+              <Brain className="w-3.5 h-3.5 text-primary/80 group-hover:scale-110 transition-transform" />
               <div>
-                <h3 className="text-white font-bold text-xs">Science-backed</h3>
-                <p className="text-white/80 text-[10px] leading-relaxed">Evidence over opinions.</p>
+                <h3 className="text-white font-bold text-[9px] uppercase tracking-wide">Science</h3>
+                <p className="text-white/50 text-[8px] leading-tight">Evidence based.</p>
               </div>
             </div>
             
-            <div className="bg-black/20 backdrop-blur-md border border-white/10 p-3 rounded-xl space-y-2 hover:bg-black/30 transition-colors group">
-              <Target className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+            <div className="bg-white/[0.03] backdrop-blur-xl border border-white/5 p-2.5 rounded-lg space-y-1.5 hover:bg-white/[0.06] transition-all group">
+              <Target className="w-3.5 h-3.5 text-primary/80 group-hover:scale-110 transition-transform" />
               <div>
-                <h3 className="text-white font-bold text-xs">Practical</h3>
-                <p className="text-white/80 text-[10px] leading-relaxed">Takeaways for daily use.</p>
+                <h3 className="text-white font-bold text-[9px] uppercase tracking-wide">Practical</h3>
+                <p className="text-white/50 text-[8px] leading-tight">Daily takeaways.</p>
               </div>
             </div>
 
-            <div className="bg-black/20 backdrop-blur-md border border-white/10 p-3 rounded-xl space-y-2 hover:bg-black/30 transition-colors group">
-              <MessageCircle className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
+            <div className="bg-white/[0.03] backdrop-blur-xl border border-white/5 p-2.5 rounded-lg space-y-1.5 hover:bg-white/[0.06] transition-all group">
+              <MessageCircle className="w-3.5 h-3.5 text-primary/80 group-hover:scale-110 transition-transform" />
               <div>
-                <h3 className="text-white font-bold text-xs">Real Talk</h3>
-                <p className="text-white/80 text-[10px] leading-relaxed">Raw & unfiltered.</p>
+                <h3 className="text-white font-bold text-[9px] uppercase tracking-wide">Raw</h3>
+                <p className="text-white/50 text-[8px] leading-tight">Unfiltered talk.</p>
               </div>
             </div>
           </div>
 
           {/* Actions */}
-          <div className="flex flex-wrap items-center gap-4 pt-2 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
+          <div className="flex items-center gap-4 pt-1 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
             <Button 
               size="sm"
-              className="bg-primary hover:bg-primary/90 text-white rounded-full px-5 py-5 text-sm font-bold transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)] border-none"
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-4 h-8 text-[11px] font-bold transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/20 border-none"
             >
-              <Play className="w-4 h-4 fill-current mr-2" />
+              <Play className="w-3 h-3 fill-current mr-1.5" />
               Listen Now
             </Button>
             
-            <button className="flex items-center gap-1.5 text-white hover:text-white/80 font-bold text-xs transition-colors group drop-shadow-md">
-              View Episodes
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            <button className="flex items-center gap-1 text-white/80 hover:text-white font-bold text-[10px] uppercase tracking-wider transition-colors group">
+              Episodes
+              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </button>
           </div>
           
