@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from "react"
@@ -17,19 +18,21 @@ export function GreetingScene() {
           src={heroImage.imageUrl}
           alt={heroImage.description}
           fill
-          className="object-cover"
+          className="object-cover object-[65%_center]"
           priority
           unoptimized={heroImage.imageUrl.startsWith('/')}
           data-ai-hint="portrait man"
         />
+        {/* Subtle vignette for depth */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent z-10" />
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-12 lg:px-16">
-        <div className="max-w-md space-y-5 animate-in fade-in slide-in-from-left-8 duration-1000">
+      <div className="relative z-20 w-full max-w-screen-2xl mx-auto px-8 md:px-16 lg:px-24">
+        <div className="max-w-lg space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
           
           {/* Premium Pill Badge */}
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-1.5 rounded-full backdrop-blur-md">
             <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">
               New Episodes
             </span>
@@ -40,31 +43,31 @@ export function GreetingScene() {
           </div>
 
           {/* Editorial Headline */}
-          <div className="space-y-3">
-            <h1 className="text-white text-4xl md:text-5xl lg:text-[4.5rem] font-[800] tracking-[-0.05em] leading-[0.92] drop-shadow-2xl uppercase">
+          <div className="space-y-4">
+            <h1 className="text-white text-5xl md:text-6xl lg:text-[5.5rem] font-[800] tracking-[-0.05em] leading-[0.9] drop-shadow-2xl uppercase">
               Think.<br />
               Grow.<br />
               Repeat<span className="text-primary">.</span>
             </h1>
             
-            <p className="text-white/60 text-[13px] md:text-base font-medium max-w-[300px] leading-relaxed drop-shadow-md">
+            <p className="text-white/60 text-sm md:text-lg font-medium max-w-[380px] leading-relaxed drop-shadow-md">
               Science-backed conversations on performance, mindset and personal growth.
             </p>
           </div>
 
           {/* Refined Actions Group */}
-          <div className="flex items-center gap-4 pt-2">
+          <div className="flex items-center gap-6 pt-4">
             <Button 
               size="lg"
-              className="bg-white hover:bg-white/90 text-black rounded-full px-6 h-10 text-[12px] font-bold transition-all hover:scale-105 active:scale-95 shadow-xl border-none"
+              className="bg-white hover:bg-white/90 text-black rounded-full px-8 h-12 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-2xl border-none"
             >
-              <Play className="w-3 h-3 fill-current mr-2" />
+              <Play className="w-4 h-4 fill-current mr-2" />
               Listen Now
             </Button>
             
-            <button className="flex items-center gap-1.5 text-white/70 hover:text-white font-bold text-[11px] uppercase tracking-[0.05em] transition-colors group">
+            <button className="flex items-center gap-2 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.1em] transition-colors group">
               Browse Episodes
-              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
           
