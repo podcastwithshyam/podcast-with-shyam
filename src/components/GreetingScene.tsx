@@ -4,7 +4,7 @@ import React, { useState } from "react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Button } from "@/components/ui/button"
-import { Play, ArrowRight, Menu, X } from "lucide-react"
+import { Play, ArrowRight, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export function GreetingScene() {
@@ -29,13 +29,29 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
-          {/* Mobile Menu Trigger - Shifted to Left */}
+          {/* Mobile Menu Trigger - Shifted to Left with 2-line minimalist icon */}
           <button 
             onClick={toggleMenu}
             className="md:hidden mr-auto text-white/70 hover:text-white transition-colors"
             aria-label="Toggle Menu"
           >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <svg 
+                width="24" 
+                height="24" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2" 
+                strokeLinecap="round" 
+                className="w-6 h-6"
+              >
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+              </svg>
+            )}
           </button>
 
           {/* Desktop Links */}
