@@ -2,21 +2,21 @@
   "placeholderImages": [
     {
       "id": "hero-main",
-      "description": "Cinematic hero background image",
-      "imageUrl": "https://picsum.photos/seed/helo-hero/1200/800",
-      "imageHint": "cinematic landscape"
+      "description": "Custom desktop version hero image",
+      "imageUrl": "/desktop-version.png",
+      "imageHint": "desktop wallpaper"
     },
     {
       "id": "morning-light",
       "description": "Soft morning sunlight hitting an ivory wall",
       "imageUrl": "https://picsum.photos/seed/hélo1/1200/800",
-      "imageHint": "morning sun ivory"
+      "imageHint": "morning sun"
     },
     {
       "id": "zen-garden",
       "description": "Minimalist zen garden pattern",
       "imageUrl": "https://picsum.photos/seed/hélo2/1200/800",
-      "imageHint": "zen garden minimalist"
+      "imageHint": "zen garden"
     }
   ]
 }
