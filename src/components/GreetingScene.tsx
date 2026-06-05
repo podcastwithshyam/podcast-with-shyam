@@ -26,7 +26,7 @@ export function GreetingScene() {
 
       {/* Content Container */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-12 lg:px-16">
-        <div className="max-w-xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
+        <div className="max-w-md space-y-5 animate-in fade-in slide-in-from-left-8 duration-1000">
           
           {/* Premium Pill Badge */}
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full backdrop-blur-md">
@@ -40,31 +40,31 @@ export function GreetingScene() {
           </div>
 
           {/* Editorial Headline */}
-          <div className="space-y-4">
-            <h1 className="text-white text-5xl md:text-6xl lg:text-[5.5rem] font-[800] tracking-[-0.04em] leading-[0.9] drop-shadow-2xl uppercase">
+          <div className="space-y-3">
+            <h1 className="text-white text-4xl md:text-5xl lg:text-[4.5rem] font-[800] tracking-[-0.05em] leading-[0.92] drop-shadow-2xl uppercase">
               Think.<br />
               Grow.<br />
               Repeat<span className="text-primary">.</span>
             </h1>
             
-            <p className="text-white/60 text-sm md:text-lg font-medium max-w-[360px] leading-relaxed drop-shadow-md">
+            <p className="text-white/60 text-[13px] md:text-base font-medium max-w-[300px] leading-relaxed drop-shadow-md">
               Science-backed conversations on performance, mindset and personal growth.
             </p>
           </div>
 
           {/* Refined Actions Group */}
-          <div className="flex items-center gap-5 pt-2">
+          <div className="flex items-center gap-4 pt-2">
             <Button 
               size="lg"
-              className="bg-white hover:bg-white/90 text-black rounded-full px-7 h-11 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-xl border-none"
+              className="bg-white hover:bg-white/90 text-black rounded-full px-6 h-10 text-[12px] font-bold transition-all hover:scale-105 active:scale-95 shadow-xl border-none"
             >
-              <Play className="w-3.5 h-3.5 fill-current mr-2" />
+              <Play className="w-3 h-3 fill-current mr-2" />
               Listen Now
             </Button>
             
-            <button className="flex items-center gap-1.5 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.05em] transition-colors group">
+            <button className="flex items-center gap-1.5 text-white/70 hover:text-white font-bold text-[11px] uppercase tracking-[0.05em] transition-colors group">
               Browse Episodes
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
           
