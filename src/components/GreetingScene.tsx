@@ -29,27 +29,26 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
-          {/* Mobile Menu Trigger - Shifted to Left with premium 2-line minimalist icon */}
+          {/* Premium Mobile Menu Trigger - Asymmetric Staggered Design */}
           <button 
             onClick={toggleMenu}
             className="md:hidden mr-auto text-white/70 hover:text-white transition-all flex items-center justify-center p-2 relative z-[110]"
             aria-label="Toggle Menu"
           >
             {isMenuOpen ? (
-              <X className="w-8 h-8 animate-in spin-in-90 duration-300" />
+              <X className="w-8 h-8 animate-in spin-in-90 duration-500 ease-out" />
             ) : (
               <svg 
-                width="28" 
-                height="16" 
-                viewBox="0 0 28 16" 
+                width="32" 
+                height="12" 
+                viewBox="0 0 32 12" 
                 fill="none" 
-                stroke="currentColor" 
-                strokeWidth="1.5" 
-                strokeLinecap="round" 
-                className="w-8 h-auto animate-in fade-in duration-300"
+                className="w-9 h-auto animate-in fade-in zoom-in-95 duration-500 ease-out"
               >
-                <line x1="4" y1="4" x2="24" y2="4" />
-                <line x1="4" y1="12" x2="24" y2="12" />
+                {/* Top line - Full width */}
+                <rect x="0" y="0" width="32" height="1.2" fill="currentColor" />
+                {/* Bottom line - Staggered/Shortened for premium feel */}
+                <rect x="12" y="10" width="20" height="1.2" fill="currentColor" />
               </svg>
             )}
           </button>
