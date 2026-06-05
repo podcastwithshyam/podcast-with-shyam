@@ -16,11 +16,11 @@ export function ShowcaseSection() {
     <section className="relative w-full py-60 lg:py-[32rem] bg-white overflow-hidden border-b border-black/5 isolation-isolate">
       {/* 
         Background Layer: The moving images. 
-        These are full-height and width, running continuously.
+        Now sliding Right to Left (animate-marquee).
       */}
       <div className="absolute inset-0 z-0">
         <div 
-          className="flex w-fit h-full animate-marquee-reverse whitespace-nowrap"
+          className="flex w-fit h-full animate-marquee whitespace-nowrap"
           style={{ animationDuration: '300s' }}
         >
           {[...images, ...images, ...images, ...images].map((src, index) => (
@@ -38,6 +38,12 @@ export function ShowcaseSection() {
             </div>
           ))}
         </div>
+        
+        {/* 
+          Light Black Overlay: 
+          Dims the images slightly to make the transparent text mask pop more.
+        */}
+        <div className="absolute inset-0 bg-black/15 z-[1]" />
       </div>
 
       {/* 
