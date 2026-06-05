@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from "react"
@@ -91,7 +90,7 @@ export function GreetingScene() {
             src={mobileHero.imageUrl}
             alt={mobileHero.description}
             fill
-            className="object-cover object-[5%_center]"
+            className="object-cover object-[0%_center]"
             priority
             unoptimized={mobileHero.imageUrl.startsWith('/')}
             data-ai-hint="portrait portrait"
