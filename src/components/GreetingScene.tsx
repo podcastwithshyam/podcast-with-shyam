@@ -29,10 +29,10 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
-          {/* Premium Mobile Menu Trigger - Asymmetric Staggered Design */}
+          {/* Premium Mobile Menu Trigger - Asymmetric Staggered Design shifted to Right */}
           <button 
             onClick={toggleMenu}
-            className="md:hidden mr-auto text-white/70 hover:text-white transition-all flex items-center justify-center p-2 relative z-[110]"
+            className="md:hidden ml-auto text-white/70 hover:text-white transition-all flex items-center justify-center p-2 relative z-[110]"
             aria-label="Toggle Menu"
           >
             {isMenuOpen ? (
