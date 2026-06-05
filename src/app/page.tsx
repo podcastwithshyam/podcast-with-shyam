@@ -1,13 +1,16 @@
+
 import { GreetingScene } from "@/components/GreetingScene"
 import { FeaturesMarquee } from "@/components/FeaturesMarquee"
 import { AboutSection } from "@/components/AboutSection"
+import { ShowcaseSection } from "@/components/ShowcaseSection"
 
 export default function Home() {
   return (
-    <main className="relative overflow-hidden selection:bg-accent/20">
+    <main className="relative overflow-hidden selection:bg-accent/20 bg-[#050505]">
       <GreetingScene />
       <FeaturesMarquee />
       <AboutSection />
+      <ShowcaseSection />
     </main>
   )
 }
