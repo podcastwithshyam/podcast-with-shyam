@@ -17,12 +17,11 @@ export function GreetingScene() {
           src={heroImage.imageUrl}
           alt={heroImage.description}
           fill
-          className="object-cover opacity-40 grayscale"
+          className="object-cover"
           priority
           unoptimized={heroImage.imageUrl.startsWith('/')}
           data-ai-hint="portrait man"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
       </div>
 
       {/* Content Container */}
@@ -31,50 +30,50 @@ export function GreetingScene() {
           
           {/* Top Label */}
           <div className="flex items-center gap-2 animate-in fade-in slide-in-from-top-4 duration-700">
-            <div className="flex items-center gap-1.5 bg-primary/10 border border-primary/20 px-2 py-1 rounded-full">
+            <div className="flex items-center gap-1.5 bg-primary/10 border border-primary/20 px-2 py-1 rounded-full backdrop-blur-sm">
               <Mic2 className="w-3 h-3 text-primary" />
               <span className="text-[8px] font-bold tracking-widest text-primary uppercase">New Episodes</span>
             </div>
-            <span className="text-[8px] font-medium tracking-[0.2em] text-muted-foreground uppercase">
+            <span className="text-[8px] font-medium tracking-[0.2em] text-white uppercase drop-shadow-md">
               Every Mon & Thu
             </span>
           </div>
 
           {/* Headline */}
           <div className="space-y-2 animate-in fade-in slide-in-from-left-8 duration-700 delay-100">
-            <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tighter leading-[0.9]">
+            <h1 className="text-white text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tighter leading-[0.9] drop-shadow-lg">
               Better <br />
               everyday<span className="text-primary">.</span>
             </h1>
-            <div className="w-8 h-0.5 bg-primary/40 rounded-full" />
-            <p className="text-muted-foreground text-sm md:text-base font-medium max-w-xs leading-relaxed">
+            <div className="w-8 h-0.5 bg-primary/60 rounded-full" />
+            <p className="text-white text-sm md:text-base font-medium max-w-xs leading-relaxed drop-shadow-md">
               Science-backed conversations on mindset, performance and life.
             </p>
           </div>
 
           {/* Feature Blocks */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
-            <div className="bg-white/5 border border-white/10 p-3 rounded-xl space-y-2 hover:bg-white/[0.07] transition-colors group">
+            <div className="bg-black/20 backdrop-blur-md border border-white/10 p-3 rounded-xl space-y-2 hover:bg-black/30 transition-colors group">
               <Brain className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
               <div>
                 <h3 className="text-white font-bold text-xs">Science-backed</h3>
-                <p className="text-muted-foreground text-[10px] leading-relaxed">Evidence over opinions.</p>
+                <p className="text-white/80 text-[10px] leading-relaxed">Evidence over opinions.</p>
               </div>
             </div>
             
-            <div className="bg-white/5 border border-white/10 p-3 rounded-xl space-y-2 hover:bg-white/[0.07] transition-colors group">
+            <div className="bg-black/20 backdrop-blur-md border border-white/10 p-3 rounded-xl space-y-2 hover:bg-black/30 transition-colors group">
               <Target className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
               <div>
                 <h3 className="text-white font-bold text-xs">Practical</h3>
-                <p className="text-muted-foreground text-[10px] leading-relaxed">Takeaways for daily use.</p>
+                <p className="text-white/80 text-[10px] leading-relaxed">Takeaways for daily use.</p>
               </div>
             </div>
 
-            <div className="bg-white/5 border border-white/10 p-3 rounded-xl space-y-2 hover:bg-white/[0.07] transition-colors group">
+            <div className="bg-black/20 backdrop-blur-md border border-white/10 p-3 rounded-xl space-y-2 hover:bg-black/30 transition-colors group">
               <MessageCircle className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
               <div>
                 <h3 className="text-white font-bold text-xs">Real Talk</h3>
-                <p className="text-muted-foreground text-[10px] leading-relaxed">Raw & unfiltered.</p>
+                <p className="text-white/80 text-[10px] leading-relaxed">Raw & unfiltered.</p>
               </div>
             </div>
           </div>
@@ -89,7 +88,7 @@ export function GreetingScene() {
               Listen Now
             </Button>
             
-            <button className="flex items-center gap-1.5 text-white/70 hover:text-white font-bold text-xs transition-colors group">
+            <button className="flex items-center gap-1.5 text-white hover:text-white/80 font-bold text-xs transition-colors group drop-shadow-md">
               View Episodes
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </button>
