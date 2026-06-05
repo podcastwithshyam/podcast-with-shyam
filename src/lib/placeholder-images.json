@@ -7,6 +7,12 @@
       "imageHint": "desktop wallpaper"
     },
     {
+      "id": "hero-mobile",
+      "description": "Custom mobile version hero image",
+      "imageUrl": "https://picsum.photos/seed/mobile1/800/1200",
+      "imageHint": "portrait portrait"
+    },
+    {
       "id": "morning-light",
       "description": "Soft morning sunlight hitting an ivory wall",
       "imageUrl": "https://picsum.photos/seed/hélo1/1200/800",
