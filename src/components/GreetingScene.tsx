@@ -29,27 +29,27 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
-          {/* Mobile Menu Trigger - Shifted to Left with 2-line minimalist icon */}
+          {/* Mobile Menu Trigger - Shifted to Left with premium 2-line minimalist icon */}
           <button 
             onClick={toggleMenu}
-            className="md:hidden mr-auto text-white/70 hover:text-white transition-colors"
+            className="md:hidden mr-auto text-white/70 hover:text-white transition-colors flex items-center justify-center p-2"
             aria-label="Toggle Menu"
           >
             {isMenuOpen ? (
               <X className="w-6 h-6" />
             ) : (
               <svg 
-                width="24" 
-                height="24" 
-                viewBox="0 0 24 24" 
+                width="28" 
+                height="16" 
+                viewBox="0 0 28 16" 
                 fill="none" 
                 stroke="currentColor" 
-                strokeWidth="2" 
+                strokeWidth="1.5" 
                 strokeLinecap="round" 
-                className="w-6 h-6"
+                className="w-8 h-auto"
               >
-                <line x1="4" y1="8" x2="20" y2="8" />
-                <line x1="4" y1="16" x2="20" y2="16" />
+                <line x1="2" y1="4" x2="26" y2="4" />
+                <line x1="2" y1="12" x2="16" y2="12" />
               </svg>
             )}
           </button>
@@ -154,7 +154,7 @@ export function GreetingScene() {
             src={mobileHeroImage}
             alt="Mobile Background"
             fill
-            className="object-cover object-[5%_center]"
+            className="object-cover object-[15%_center]"
             priority
             unoptimized
           />
