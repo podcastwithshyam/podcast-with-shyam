@@ -13,7 +13,7 @@ const images = [
 
 export function ShowcaseSection() {
   return (
-    <section className="relative w-full py-40 lg:py-80 bg-white overflow-hidden border-b border-black/5 isolation-isolate">
+    <section className="relative w-full py-60 lg:py-[32rem] bg-white overflow-hidden border-b border-black/5 isolation-isolate">
       {/* 
         Background Layer: The moving images. 
         These are full-height and width, running continuously.
@@ -46,7 +46,7 @@ export function ShowcaseSection() {
         - mix-blend-screen: This blend mode treats White as opaque (hides backdrop) 
           and Black as transparent (reveals backdrop).
       */}
-      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center space-y-20 mix-blend-screen pointer-events-none select-none">
+      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center space-y-16 lg:space-y-24 mix-blend-screen pointer-events-none select-none">
         
         {/* Subtle Section Label */}
         <div className="flex items-center gap-4 px-6">
@@ -57,14 +57,16 @@ export function ShowcaseSection() {
           <div className="h-[1.5px] w-12 bg-black" />
         </div>
 
-        {/* Giant Masked Text - Scaled up with increased word spacing */}
-        <h1 className="text-black text-[18vw] md:text-[16vw] lg:text-[15vw] font-[900] tracking-[-0.04em] leading-[0.85] uppercase text-center whitespace-nowrap md:whitespace-normal">
-          PODCAST <br className="md:hidden" /> &nbsp; WITH &nbsp; SHYAM
+        {/* Giant Masked Text - Vertical Stack (3 lines) */}
+        <h1 className="text-black text-[18vw] md:text-[22vw] lg:text-[20vw] font-[900] tracking-[-0.04em] leading-[0.8] uppercase text-center flex flex-col items-center">
+          <span>PODCAST</span>
+          <span>WITH</span>
+          <span>SHYAM</span>
         </h1>
 
         {/* Decorative Divider */}
-        <div className="pt-16">
-          <div className="h-[2px] w-80 bg-black" />
+        <div className="pt-8">
+          <div className="h-[2px] w-40 lg:w-80 bg-black" />
         </div>
       </div>
 
