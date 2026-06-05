@@ -31,8 +31,11 @@ export function ShowcaseSection() {
           <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
           <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-          {/* Marquee Track */}
-          <div className="flex w-fit animate-marquee-reverse whitespace-nowrap hover:[animation-play-state:paused] transition-all duration-500">
+          {/* Marquee Track - Speed set to 300s for an extremely slow crawl */}
+          <div 
+            className="flex w-fit animate-marquee-reverse whitespace-nowrap hover:[animation-play-state:paused] transition-all duration-500"
+            style={{ animationDuration: '300s' }}
+          >
             {/* Triple the images for seamless loop at very slow speeds */}
             {[...images, ...images, ...images].map((src, index) => (
               <div 
