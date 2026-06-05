@@ -1,6 +1,7 @@
 import { GreetingScene } from "@/components/GreetingScene"
 import { FeaturesMarquee } from "@/components/FeaturesMarquee"
 import { AboutSection } from "@/components/AboutSection"
+import { FoundationSection } from "@/components/FoundationSection"
 import { ShowcaseSection } from "@/components/ShowcaseSection"
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
       <GreetingScene />
       <FeaturesMarquee />
       <AboutSection />
+      <FoundationSection />
       <ShowcaseSection />
     </main>
   )
