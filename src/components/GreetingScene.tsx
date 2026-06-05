@@ -29,6 +29,13 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
+          {/* Branding */}
+          <div className="flex items-center">
+            <span className="text-white text-xs md:text-sm font-bold tracking-[0.2em] uppercase">
+              Podcast with Shyam
+            </span>
+          </div>
+
           {/* Premium Mobile Menu Trigger - Asymmetric Staggered Design shifted to Right */}
           <button 
             onClick={toggleMenu}
@@ -155,7 +162,7 @@ export function GreetingScene() {
             src={mobileHeroImage}
             alt="Mobile Background"
             fill
-            className="object-cover object-[15%_center]"
+            className="object-cover object-[5%_center]"
             priority
             unoptimized
           />
