@@ -4,17 +4,17 @@ import React from "react"
 import { cn } from "@/lib/utils"
 
 const logosRow1 = [
-  "Politics & Governance",
-  "Social Change",
-  "Public Issues",
-  "Grassroots Stories"
+  "Healthcare & Medical Experts",
+  "Education & Career Guidance",
+  "Entrepreneurship & Business",
+  "Social Leadership"
 ];
 
 const logosRow2 = [
-  "Expert Insights",
-  "Real Experiences",
-  "Youth Perspectives",
-  "Nation Building"
+  "Public Policy & Governance",
+  "Community Development",
+  "Motivation & Personal Growth",
+  "Success Stories & Life Lessons"
 ];
 
 const Logo = ({ name }: { name: string }) => {
