@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Headphones, ExternalLink } from 'lucide-react';
 
 const slides = [
   '/sliders/#1.png',
@@ -22,10 +23,10 @@ export function ShowcaseSection() {
   }, []);
 
   return (
-    <section className="relative w-full h-screen bg-white overflow-hidden flex flex-col items-center justify-center py-20">
+    <section className="relative w-full h-screen bg-white overflow-hidden flex flex-col items-center justify-center pt-20">
       
-      {/* Background Slideshow - Subtle cinematic presence */}
-      <div className="absolute inset-0 z-0 opacity-[0.03]">
+      {/* Background Slideshow - Subtle cinematic presence (very low opacity like reference) */}
+      <div className="absolute inset-0 z-0 opacity-[0.04]">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentIndex}
@@ -47,39 +48,59 @@ export function ShowcaseSection() {
         </AnimatePresence>
       </div>
 
+      {/* Top Branding Area (Matching TRS style) */}
+      <div className="absolute top-16 flex flex-col items-center gap-1 z-30">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col items-center"
+        >
+          <div className="relative mb-1">
+             <Headphones className="w-16 h-16 text-[#333] stroke-[1.5]" />
+             {/* The subtle inner face detail from reference */}
+             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/3 flex gap-1.5 opacity-80">
+               <div className="w-1 h-1 rounded-full bg-[#333]" />
+               <div className="w-1 h-1 rounded-full bg-[#333]" />
+             </div>
+          </div>
+          <span className="text-[#333] text-xl font-[900] tracking-tight uppercase leading-none">
+            SHYAM
+          </span>
+        </motion.div>
+      </div>
+
       {/* Main Heading Container */}
       <div className="relative z-20 flex flex-col items-center text-center px-6 w-full max-w-screen-2xl">
         <div className="relative w-full select-none">
-          {/* Main Heading: Now with Masked Image Effect */}
+          {/* Main Heading: Masked Image Effect */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
-            className="text-transparent bg-clip-text bg-cover bg-center text-[14vw] md:text-[11vw] lg:text-[12vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center transition-all duration-1000 select-none"
+            className="text-transparent bg-clip-text bg-cover bg-center text-[13vw] md:text-[10vw] lg:text-[11vw] font-[900] tracking-[-0.05em] leading-[0.82] uppercase text-center transition-all duration-1000 select-none pb-4"
             style={{ 
               backgroundImage: `url('${slides[currentIndex]}')`,
               WebkitBackgroundClip: 'text',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
             }}
           >
             PODCAST <br />
             WITH SHYAM
           </motion.h1>
           
-          {/* Subtle depth layer */}
-          <div className="absolute inset-0 -z-10 text-[14vw] md:text-[11vw] lg:text-[12vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center text-black/5 blur-[4px]">
+          {/* Subtle depth layer shadow */}
+          <div className="absolute inset-0 -z-10 text-[13vw] md:text-[10vw] lg:text-[11vw] font-[900] tracking-[-0.05em] leading-[0.82] uppercase text-center text-black/[0.03] blur-[2px] pb-4">
             PODCAST <br />
             WITH SHYAM
           </div>
         </div>
       </div>
 
-      {/* Decorative Side Element */}
-      <div className="absolute right-8 top-1/2 -translate-y-1/2 opacity-20 hidden md:block">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15 3 21 3 21 9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-        </svg>
+      {/* External Link Decor (Right edge like reference) */}
+      <div className="absolute right-8 top-1/3 opacity-30 hidden md:block hover:opacity-100 transition-opacity cursor-pointer">
+        <ExternalLink className="w-5 h-5 text-black" />
       </div>
 
     </section>
