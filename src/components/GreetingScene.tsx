@@ -58,8 +58,8 @@ export function GreetingScene() {
           {/* Editorial Headline */}
           <div className="space-y-4">
             <h1 className="text-white text-4xl md:text-5xl lg:text-[4.5rem] font-[800] tracking-[-0.04em] leading-[1.1] drop-shadow-2xl uppercase">
-              Master the science <br />
-              of human growth<span className="text-primary">.</span>
+              Real conversations. <br />
+              That matter<span className="text-primary">.</span>
             </h1>
             
             <p className="text-white/60 text-sm md:text-lg font-medium max-w-[480px] leading-relaxed drop-shadow-md">
