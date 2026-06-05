@@ -10,8 +10,32 @@ import { Play, ArrowRight } from "lucide-react"
 export function GreetingScene() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-main") || PlaceHolderImages[0];
 
+  const navLinks = [
+    "About Us",
+    "Media & Awards",
+    "Our Ventures",
+    "Blogs",
+    "Careers",
+    "Contact Us"
+  ];
+
   return (
     <div className="relative w-full min-h-screen flex items-center bg-black overflow-hidden">
+      {/* Premium Top Navigation */}
+      <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
+        <div className="flex items-center justify-center md:justify-start gap-8 lg:gap-12">
+          {navLinks.map((link) => (
+            <a
+              key={link}
+              href="#"
+              className="text-white/60 hover:text-white text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap"
+            >
+              {link}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       {/* Cinematic Background */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -23,6 +47,8 @@ export function GreetingScene() {
           unoptimized={heroImage.imageUrl.startsWith('/')}
           data-ai-hint="portrait man"
         />
+        {/* Subtle Vignette for readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent z-10" />
       </div>
 
       {/* Content Container */}
