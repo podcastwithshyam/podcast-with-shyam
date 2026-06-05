@@ -30,13 +30,26 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-10 transition-all duration-500">
         <div className="flex items-center justify-between">
-          {/* Branding - Enhanced with animation and premium accent */}
-          <div className="flex items-center group cursor-pointer">
+          {/* Branding - Transformed into a premium announcement identity */}
+          <div className="flex items-center gap-4 group cursor-pointer">
+            {/* Modern Status Indicator */}
+            <div className="flex items-center justify-center">
+              <div className="relative">
+                <div className="absolute inset-0 rounded-full bg-primary/40 animate-ping" />
+                <div className="relative w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_10px_rgba(var(--primary),0.8)]" />
+              </div>
+            </div>
+            
             <div className="flex flex-col">
-              <span className="text-white text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase transition-all duration-500 group-hover:text-primary">
+              <span className="text-white text-[10px] md:text-xs font-black tracking-[0.25em] uppercase leading-none transition-all duration-300 group-hover:text-primary">
                 Podcast with Shyam
               </span>
-              <div className="h-[1px] w-0 bg-primary group-hover:w-full transition-all duration-500 mt-1" />
+              <div className="flex items-center gap-2 mt-1.5 overflow-hidden">
+                <span className="text-[7px] md:text-[8px] text-white/30 font-bold tracking-[0.15em] uppercase whitespace-nowrap">
+                  Broadcast // Real Stories
+                </span>
+                <div className="h-[1px] w-0 bg-primary group-hover:w-8 transition-all duration-500 ease-in-out" />
+              </div>
             </div>
           </div>
 
