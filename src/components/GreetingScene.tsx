@@ -68,7 +68,7 @@ export function GreetingScene() {
           </div>
 
           {/* Refined Actions Group */}
-          <div className="flex items-center gap-6 pt-4">
+          <div className="flex items-center gap-6 pt-10">
             <Button 
               size="lg"
               className="bg-white hover:bg-white/90 text-black rounded-full px-8 h-12 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-2xl border-none"
