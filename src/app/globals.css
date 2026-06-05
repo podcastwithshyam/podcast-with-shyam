@@ -4,45 +4,26 @@
 
 @layer base {
   :root {
-    --background: 47 45% 97%;
-    --foreground: 45 10% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 45 10% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 45 10% 10%;
-    --primary: 45 100% 45%;
-    --primary-foreground: 47 45% 98%;
-    --secondary: 47 20% 90%;
-    --secondary-foreground: 45 100% 20%;
-    --muted: 47 20% 92%;
-    --muted-foreground: 45 10% 40%;
-    --accent: 18 90% 55%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 221 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 221 100% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 45 20% 85%;
-    --input: 45 20% 85%;
-    --ring: 45 100% 45%;
-    --radius: 1rem;
-  }
-  .dark {
-    --background: 45 10% 5%;
-    --foreground: 47 45% 95%;
-    --card: 45 10% 8%;
-    --card-foreground: 47 45% 95%;
-    --popover: 45 10% 8%;
-    --popover-foreground: 47 45% 95%;
-    --primary: 45 100% 50%;
-    --primary-foreground: 45 10% 5%;
-    --secondary: 45 10% 15%;
-    --secondary-foreground: 47 45% 95%;
-    --muted: 45 10% 15%;
-    --muted-foreground: 45 10% 65%;
-    --accent: 18 90% 60%;
-    --accent-foreground: 0 0% 100%;
-    --border: 45 10% 20%;
-    --input: 45 10% 20%;
-    --ring: 45 100% 50%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 221 100% 50%;
+    --radius: 0.75rem;
   }
 }
 
@@ -51,34 +32,6 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30;
+    @apply bg-background text-foreground font-body antialiased;
   }
-}
-
-@keyframes ripple {
-  0% {
-    transform: scale(0);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
-.animate-ripple {
-  animation: ripple 0.8s cubic-bezier(0, 0.2, 0.8, 1) forwards;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
 }
