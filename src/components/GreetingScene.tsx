@@ -84,7 +84,7 @@ export function GreetingScene() {
       </div>
 
       {/* --- MOBILE VERSION --- */}
-      <div className="flex md:hidden relative w-full min-h-screen items-end pb-20">
+      <div className="flex md:hidden relative w-full min-h-screen items-end pb-24">
         {/* Mobile Background */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -100,22 +100,22 @@ export function GreetingScene() {
 
         {/* Mobile Content */}
         <div className="relative z-20 w-full px-8 text-center animate-in fade-in slide-in-from-bottom-8 duration-1000">
-          <div className="space-y-4 mb-10">
-            <h1 className="text-white text-4xl font-[800] tracking-[-0.04em] leading-tight uppercase">
+          <div className="space-y-4 mb-12">
+            <h1 className="text-white text-[2.75rem] font-[800] tracking-[-0.05em] leading-[1.05] uppercase drop-shadow-2xl">
               Real <br />
               conversations. <br />
               That matter<span className="text-primary">.</span>
             </h1>
           </div>
 
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-5">
             <Button 
-              className="bg-white text-black rounded-full px-10 h-12 text-[13px] font-bold shadow-2xl transition-all active:scale-95 border-none"
+              className="bg-white text-black rounded-full px-12 h-14 text-[14px] font-[800] shadow-2xl transition-all active:scale-95 border-none"
             >
               <Play className="w-4 h-4 fill-current mr-2" />
               Listen Now
             </Button>
-            <button className="flex items-center gap-2 text-white/70 hover:text-white font-bold text-[11px] uppercase tracking-[0.1em] transition-colors group">
+            <button className="flex items-center gap-2 text-white/60 hover:text-white font-bold text-[11px] uppercase tracking-[0.15em] transition-colors group">
               Browse Episodes
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
