@@ -30,8 +30,8 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-10 transition-all duration-500">
         <div className="flex items-center justify-between">
-          {/* Branding - Transformed into a premium announcement identity */}
-          <div className="flex items-center gap-4 group cursor-pointer">
+          {/* Branding - Transformed into a premium announcement identity. Hidden on desktop as requested. */}
+          <div className="flex md:hidden items-center gap-4 group cursor-pointer">
             {/* Modern Status Indicator */}
             <div className="flex items-center justify-center">
               <div className="relative">
