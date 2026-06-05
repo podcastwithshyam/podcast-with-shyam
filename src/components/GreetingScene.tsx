@@ -51,7 +51,6 @@ export function GreetingScene() {
             unoptimized={desktopHero.imageUrl.startsWith('/')}
             data-ai-hint="portrait man"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/20 to-transparent z-10" />
         </div>
 
         {/* Content */}
@@ -97,7 +96,6 @@ export function GreetingScene() {
             unoptimized={mobileHero.imageUrl.startsWith('/')}
             data-ai-hint="portrait portrait"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />
         </div>
 
         {/* Mobile Content */}
