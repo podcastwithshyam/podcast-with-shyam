@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -47,11 +46,12 @@ export function ShowcaseSection() {
         - bg-white: The solid background that hides the images.
         - mix-blend-screen: This blend mode treats White as opaque (hides backdrop) 
           and Black as transparent (reveals backdrop).
+        - px-6 md:px-0: Added side margin for mobile view.
       */}
-      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center space-y-12 lg:space-y-24 mix-blend-screen pointer-events-none select-none">
+      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center space-y-12 lg:space-y-24 mix-blend-screen pointer-events-none select-none px-6 md:px-0">
         
         {/* Subtle Section Label */}
-        <div className="flex items-center gap-4 px-6">
+        <div className="flex items-center gap-4">
           <div className="h-[1.5px] w-8 lg:w-12 bg-black" />
           <span className="text-black text-[10px] lg:text-[12px] font-black tracking-[0.5em] uppercase">
             S H O W C A S E
@@ -60,8 +60,7 @@ export function ShowcaseSection() {
         </div>
 
         {/* Giant Masked Text - Vertical Stack (3 lines) */}
-        {/* font sizes increased for mobile to match the impact of desktop */}
-        <h1 className="text-black text-[22vw] lg:text-[20vw] font-[900] tracking-[-0.04em] leading-[0.8] uppercase text-center flex flex-col items-center">
+        <h1 className="text-black text-[22vw] lg:text-[20vw] font-[900] tracking-[-0.04em] leading-[0.8] uppercase text-center flex flex-col items-center w-full">
           <span>PODCAST</span>
           <span>WITH</span>
           <span>SHYAM</span>
