@@ -73,6 +73,15 @@ export function GreetingScene() {
         "fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl transition-all duration-500 ease-in-out md:hidden flex flex-col items-center justify-center p-8",
         isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       )}>
+        {/* Secondary Close Icon in Overlay */}
+        <button 
+          onClick={() => setIsMenuOpen(false)}
+          className="absolute top-8 right-8 text-white/40 hover:text-white transition-colors"
+          aria-label="Close Menu"
+        >
+          <X className="w-8 h-8" />
+        </button>
+
         <div className="flex flex-col items-center gap-8">
           {navLinks.map((link, i) => (
             <a
