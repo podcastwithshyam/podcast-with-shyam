@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "morning-light",
+      "description": "Soft morning sunlight hitting an ivory wall",
+      "imageUrl": "https://picsum.photos/seed/hélo1/1200/800",
+      "imageHint": "morning sun ivory"
+    },
+    {
+      "id": "zen-garden",
+      "description": "Minimalist zen garden pattern",
+      "imageUrl": "https://picsum.photos/seed/hélo2/1200/800",
+      "imageHint": "zen garden minimalist"
+    }
+  ]
 }
