@@ -1,15 +1,16 @@
 
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Button } from "@/components/ui/button"
-import { Play, ArrowRight } from "lucide-react"
+import { Play, ArrowRight, Menu, X } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 export function GreetingScene() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const desktopHero = PlaceHolderImages.find(img => img.id === "hero-main") || PlaceHolderImages[0];
-  // Using the updated mobile image as specified
   const mobileHeroImage = "/mobile-version-updated.png";
 
   const navLinks = [
@@ -21,27 +22,80 @@ export function GreetingScene() {
     "Contact Us"
   ];
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
   return (
     <div className="relative w-full min-h-screen bg-black overflow-hidden">
       
-      {/* Shared Navigation */}
+      {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
-        <div className="flex items-center justify-center md:justify-start gap-6 lg:gap-12 overflow-x-auto no-scrollbar">
-          {navLinks.map((link) => (
+        <div className="flex items-center justify-between">
+          {/* Logo / Brand (Visible on Mobile) */}
+          <div className="md:hidden">
+            <span className="text-white font-black tracking-tighter text-xl uppercase">Hélo<span className="text-primary">.</span></span>
+          </div>
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex items-center gap-6 lg:gap-12">
+            {navLinks.map((link) => (
+              <a
+                key={link}
+                href="#"
+                className="text-white/40 hover:text-white text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap"
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+
+          {/* Mobile Menu Trigger */}
+          <button 
+            onClick={toggleMenu}
+            className="md:hidden text-white/70 hover:text-white transition-colors"
+            aria-label="Toggle Menu"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Premium Mobile Menu Overlay */}
+      <div className={cn(
+        "fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl transition-all duration-500 ease-in-out md:hidden flex flex-col items-center justify-center p-8",
+        isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+      )}>
+        <button 
+          onClick={toggleMenu}
+          className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors"
+        >
+          <X className="w-8 h-8" />
+        </button>
+
+        <div className="flex flex-col items-center gap-8">
+          {navLinks.map((link, i) => (
             <a
               key={link}
               href="#"
-              className="text-white/40 hover:text-white text-[11px] md:text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap"
+              onClick={() => setIsMenuOpen(false)}
+              className={cn(
+                "text-white text-3xl font-[800] tracking-tight uppercase hover:text-primary transition-all transform duration-500",
+                isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+              )}
+              style={{ transitionDelay: `${i * 75}ms` }}
             >
               {link}
             </a>
           ))}
+          
+          <div className={cn(
+            "mt-12 w-12 h-[2px] bg-primary transition-all duration-1000 delay-500",
+            isMenuOpen ? "scale-x-100" : "scale-x-0"
+          )} />
         </div>
-      </nav>
+      </div>
 
       {/* --- DESKTOP VERSION --- */}
       <div className="hidden md:flex relative w-full min-h-screen items-center">
-        {/* Cinematic Background */}
         <div className="absolute inset-0 z-0">
           <Image
             src={desktopHero.imageUrl}
@@ -54,7 +108,6 @@ export function GreetingScene() {
           />
         </div>
 
-        {/* Content */}
         <div className="relative z-20 w-full max-w-screen-2xl mx-auto px-16 lg:px-24">
           <div className="max-w-2xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
             <div className="space-y-4">
@@ -86,7 +139,6 @@ export function GreetingScene() {
 
       {/* --- MOBILE VERSION --- */}
       <div className="flex md:hidden relative w-full min-h-screen items-end pb-24">
-        {/* Mobile Background - Optimized Framing */}
         <div className="absolute inset-0 z-0">
           <Image
             src={mobileHeroImage}
@@ -98,7 +150,6 @@ export function GreetingScene() {
           />
         </div>
 
-        {/* Mobile Content */}
         <div className="relative z-20 w-full px-8 text-center animate-in fade-in slide-in-from-bottom-8 duration-1000">
           <div className="space-y-4 mb-12">
             <h1 className="text-white text-[2.75rem] font-[800] tracking-[-0.05em] leading-[1.05] uppercase drop-shadow-2xl">
@@ -116,7 +167,6 @@ export function GreetingScene() {
               Listen Now
             </Button>
             
-            {/* browse episodes button optimized and middle aligned */}
             <button className="flex items-center justify-center gap-2 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.15em] transition-colors group">
               Browse Episodes
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
