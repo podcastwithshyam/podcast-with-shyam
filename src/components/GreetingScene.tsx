@@ -55,17 +55,6 @@ export function GreetingScene() {
       <div className="relative z-20 w-full max-w-screen-2xl mx-auto px-8 md:px-16 lg:px-24">
         <div className="max-w-2xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
           
-          {/* Premium Pill Badge */}
-          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-1.5 rounded-full backdrop-blur-md">
-            <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">
-              New Episodes
-            </span>
-            <div className="w-1 h-1 rounded-full bg-primary/40" />
-            <span className="text-[10px] font-semibold tracking-[0.1em] text-white/50 uppercase">
-              Mon & Thu
-            </span>
-          </div>
-
           {/* Editorial Headline */}
           <div className="space-y-4">
             <h1 className="text-white text-4xl md:text-5xl lg:text-[4.5rem] font-[800] tracking-[-0.04em] leading-[1.1] drop-shadow-2xl uppercase">
@@ -74,7 +63,7 @@ export function GreetingScene() {
             </h1>
             
             <p className="text-white/60 text-sm md:text-lg font-medium max-w-[480px] leading-relaxed drop-shadow-md">
-              Actionable conversations on high performance, mindset shifting, and the biology of personal evolution.
+              Actionable conversations on science, mindset and everything that makes us better.
             </p>
           </div>
 
