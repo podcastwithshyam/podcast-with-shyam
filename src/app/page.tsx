@@ -7,9 +7,9 @@ export default function Home() {
   return (
     <main className="relative overflow-hidden selection:bg-accent/20 bg-[#050505]">
       <GreetingScene />
-      <ShowcaseSection />
       <FeaturesMarquee />
       <AboutSection />
+      <ShowcaseSection />
     </main>
   )
 }
