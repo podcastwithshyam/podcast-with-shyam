@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "hero-main",
+      "description": "Cinematic hero background image",
+      "imageUrl": "https://picsum.photos/seed/helo-hero/1200/800",
+      "imageHint": "cinematic landscape"
+    },
+    {
       "id": "morning-light",
       "description": "Soft morning sunlight hitting an ivory wall",
       "imageUrl": "https://picsum.photos/seed/hélo1/1200/800",
