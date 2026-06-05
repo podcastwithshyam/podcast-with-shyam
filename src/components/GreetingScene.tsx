@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from "react"
@@ -27,16 +28,19 @@ export function GreetingScene() {
     <div className="relative w-full min-h-screen bg-black overflow-hidden">
       
       {/* Navigation */}
-      <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
+      <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-10 transition-all duration-500">
         <div className="flex items-center justify-between">
-          {/* Branding */}
-          <div className="flex items-center">
-            <span className="text-white text-xs md:text-sm font-bold tracking-[0.2em] uppercase">
-              Podcast with Shyam
-            </span>
+          {/* Branding - Enhanced with animation and premium accent */}
+          <div className="flex items-center group cursor-pointer">
+            <div className="flex flex-col">
+              <span className="text-white text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase transition-all duration-500 group-hover:text-primary">
+                Podcast with Shyam
+              </span>
+              <div className="h-[1px] w-0 bg-primary group-hover:w-full transition-all duration-500 mt-1" />
+            </div>
           </div>
 
-          {/* Premium Mobile Menu Trigger - Asymmetric Staggered Design shifted to Right */}
+          {/* Premium Mobile Menu Trigger - Refined Asymmetric Design */}
           <button 
             onClick={toggleMenu}
             className="md:hidden ml-auto text-white/70 hover:text-white transition-all flex items-center justify-center p-2 relative z-[110]"
@@ -60,15 +64,16 @@ export function GreetingScene() {
             )}
           </button>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-12">
+          {/* Desktop Links - Enhanced with animated underlines and spacing */}
+          <div className="hidden md:flex items-center gap-8 lg:gap-14">
             {navLinks.map((link) => (
               <a
                 key={link}
                 href="#"
-                className="text-white/40 hover:text-white text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap"
+                className="relative text-white/30 hover:text-white text-[11px] font-bold tracking-[0.2em] transition-all duration-300 whitespace-nowrap uppercase group/link"
               >
                 {link}
+                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover/link:w-full transition-all duration-300" />
               </a>
             ))}
           </div>
@@ -77,36 +82,36 @@ export function GreetingScene() {
 
       {/* Premium Mobile Menu Overlay */}
       <div className={cn(
-        "fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl transition-all duration-500 ease-in-out md:hidden flex flex-col items-center justify-center p-8",
+        "fixed inset-0 z-[100] bg-black/95 backdrop-blur-3xl transition-all duration-700 ease-in-out md:hidden flex flex-col items-center justify-center p-8",
         isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       )}>
         {/* Secondary Close Icon in Overlay */}
         <button 
           onClick={() => setIsMenuOpen(false)}
-          className="absolute top-8 right-8 text-white/40 hover:text-white transition-colors"
+          className="absolute top-10 right-8 text-white/20 hover:text-white transition-colors"
           aria-label="Close Menu"
         >
-          <X className="w-8 h-8" />
+          <X className="w-10 h-10" />
         </button>
 
-        <div className="flex flex-col items-center gap-8">
+        <div className="flex flex-col items-center gap-10">
           {navLinks.map((link, i) => (
             <a
               key={link}
               href="#"
               onClick={() => setIsMenuOpen(false)}
               className={cn(
-                "text-white text-3xl font-[800] tracking-tight uppercase hover:text-primary transition-all transform duration-500",
-                isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                "text-white text-4xl font-[900] tracking-tighter uppercase hover:text-primary transition-all transform duration-700",
+                isMenuOpen ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
               )}
-              style={{ transitionDelay: `${i * 75}ms` }}
+              style={{ transitionDelay: `${i * 100}ms` }}
             >
               {link}
             </a>
           ))}
           
           <div className={cn(
-            "mt-12 w-12 h-[2px] bg-primary transition-all duration-1000 delay-500",
+            "mt-16 w-16 h-[1px] bg-primary/50 transition-all duration-1000 delay-500",
             isMenuOpen ? "scale-x-100" : "scale-x-0"
           )} />
         </div>
@@ -146,10 +151,6 @@ export function GreetingScene() {
                 <Play className="w-4 h-4 fill-current mr-2" />
                 Listen Now
               </Button>
-              <button className="flex items-center gap-2 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.1em] transition-colors group">
-                Browse Episodes
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
             </div>
           </div>
         </div>
