@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -66,10 +67,6 @@ export function ShowcaseSection() {
           <span>SHYAM</span>
         </h1>
 
-        {/* Decorative Divider */}
-        <div className="pt-4 lg:pt-8">
-          <div className="h-[2px] w-32 lg:w-80 bg-black" />
-        </div>
       </div>
 
       {/* Premium Gradient Fades for the edges */}
