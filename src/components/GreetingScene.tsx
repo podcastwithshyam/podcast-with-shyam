@@ -9,7 +9,8 @@ import { Play, ArrowRight } from "lucide-react"
 
 export function GreetingScene() {
   const desktopHero = PlaceHolderImages.find(img => img.id === "hero-main") || PlaceHolderImages[0];
-  const mobileHero = PlaceHolderImages.find(img => img.id === "hero-mobile") || PlaceHolderImages[1];
+  // Using the updated mobile image as specified
+  const mobileHeroImage = "/mobile-version-updated.png";
 
   const navLinks = [
     "About Us",
@@ -85,16 +86,15 @@ export function GreetingScene() {
 
       {/* --- MOBILE VERSION --- */}
       <div className="flex md:hidden relative w-full min-h-screen items-end pb-24">
-        {/* Mobile Background */}
+        {/* Mobile Background - Optimized Framing */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={mobileHero.imageUrl}
-            alt={mobileHero.description}
+            src={mobileHeroImage}
+            alt="Mobile Background"
             fill
             className="object-cover object-[5%_center]"
             priority
-            unoptimized={mobileHero.imageUrl.startsWith('/')}
-            data-ai-hint="portrait portrait"
+            unoptimized
           />
         </div>
 
@@ -108,14 +108,16 @@ export function GreetingScene() {
             </h1>
           </div>
 
-          <div className="flex flex-col items-center gap-5">
+          <div className="flex flex-col items-center gap-6">
             <Button 
               className="bg-white text-black rounded-full px-12 h-14 text-[14px] font-[800] shadow-2xl transition-all active:scale-95 border-none"
             >
               <Play className="w-4 h-4 fill-current mr-2" />
               Listen Now
             </Button>
-            <button className="flex items-center gap-2 text-white/60 hover:text-white font-bold text-[11px] uppercase tracking-[0.15em] transition-colors group">
+            
+            {/* browse episodes button optimized and middle aligned */}
+            <button className="flex items-center justify-center gap-2 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.15em] transition-colors group">
               Browse Episodes
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
