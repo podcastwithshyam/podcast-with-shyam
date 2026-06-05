@@ -4,7 +4,7 @@ import React from "react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Button } from "@/components/ui/button"
-import { Brain, Target, MessageCircle, Play, ArrowRight, Mic2 } from "lucide-react"
+import { Play, ArrowRight, Mic2 } from "lucide-react"
 
 export function GreetingScene() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-main") || PlaceHolderImages[0];
@@ -49,33 +49,6 @@ export function GreetingScene() {
             <p className="text-white/90 text-sm md:text-lg font-medium max-w-md leading-relaxed drop-shadow-md">
               Science-backed conversations on mindset, performance and life.
             </p>
-          </div>
-
-          {/* Feature Blocks */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 p-4 rounded-xl space-y-1.5 hover:bg-white/[0.06] transition-all group">
-              <Brain className="w-5 h-5 text-primary/80 group-hover:scale-110 transition-transform" />
-              <div>
-                <h3 className="text-white font-bold text-[11px] uppercase tracking-wider">Science</h3>
-                <p className="text-white/50 text-[10px] leading-tight">Evidence based insights.</p>
-              </div>
-            </div>
-            
-            <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 p-4 rounded-xl space-y-1.5 hover:bg-white/[0.06] transition-all group">
-              <Target className="w-5 h-5 text-primary/80 group-hover:scale-110 transition-transform" />
-              <div>
-                <h3 className="text-white font-bold text-[11px] uppercase tracking-wider">Practical</h3>
-                <p className="text-white/50 text-[10px] leading-tight">Daily action steps.</p>
-              </div>
-            </div>
-
-            <div className="bg-white/[0.02] backdrop-blur-xl border border-white/5 p-4 rounded-xl space-y-1.5 hover:bg-white/[0.06] transition-all group">
-              <MessageCircle className="w-5 h-5 text-primary/80 group-hover:scale-110 transition-transform" />
-              <div>
-                <h3 className="text-white font-bold text-[11px] uppercase tracking-wider">Raw</h3>
-                <p className="text-white/50 text-[10px] leading-tight">Unfiltered talk.</p>
-              </div>
-            </div>
           </div>
 
           {/* Actions */}
