@@ -17,8 +17,9 @@ export function ShowcaseSection() {
       {/* 
         Background Layer: The moving images. 
         Sliding Right to Left (animate-marquee).
+        Shifted down on mobile (top-48) as requested.
       */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-x-0 bottom-0 top-48 md:top-0 z-0">
         <div 
           className="flex w-fit h-full animate-marquee whitespace-nowrap"
           style={{ animationDuration: '300s' }}
