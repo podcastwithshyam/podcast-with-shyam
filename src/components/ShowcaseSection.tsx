@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Headphones } from 'lucide-react';
 
 const slides = [
   '/sliders/#1.png',
@@ -47,21 +46,6 @@ export function ShowcaseSection() {
           </motion.div>
         </AnimatePresence>
       </div>
-
-      {/* Top Logo / Identity - Centered branding */}
-      <motion.div 
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="absolute top-16 flex flex-col items-center gap-2 z-30"
-      >
-        <div className="relative">
-          <Headphones className="w-16 h-16 text-[#050505] stroke-[1.5]" />
-        </div>
-        <span className="text-[#050505] text-2xl font-black tracking-tighter uppercase">
-          SHYAM
-        </span>
-      </motion.div>
 
       {/* Main Heading Container */}
       <div className="relative z-20 flex flex-col items-center text-center px-6 w-full max-w-screen-2xl">
