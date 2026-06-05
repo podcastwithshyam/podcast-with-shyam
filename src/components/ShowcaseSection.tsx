@@ -1,16 +1,15 @@
-"use client"
+'use client';
 
-import React, { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Play } from "lucide-react"
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Headphones } from 'lucide-react';
 
 const slides = [
-  "/sliders/#1.png",
-  "/sliders/#2.png",
-  "/sliders/#3.png",
-  "/sliders/#4.png",
-  "/sliders/#5.png",
+  '/sliders/#1.png',
+  '/sliders/#2.png',
+  '/sliders/#3.png',
+  '/sliders/#4.png',
+  '/sliders/#5.png',
 ];
 
 export function ShowcaseSection() {
@@ -24,119 +23,86 @@ export function ShowcaseSection() {
   }, []);
 
   return (
-    <section className="relative w-full h-[90vh] md:h-screen bg-[#050505] overflow-hidden flex flex-col items-center justify-center">
+    <section className="relative w-full h-screen bg-white overflow-hidden flex flex-col items-center justify-center py-20">
       
-      {/* Background Slideshow Layer (Base) */}
-      <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={slides[currentIndex]}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.15, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 2, ease: "easeInOut" }}
-            className="absolute inset-0"
-          >
-            <div 
-              className="w-full h-full bg-cover bg-center"
-              style={{ backgroundImage: `url('${slides[currentIndex]}')` }}
-            />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+      {/* Top Logo / Identity - Mirroring the reference layout */}
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
+        className="absolute top-16 flex flex-col items-center gap-2 z-30"
+      >
+        <div className="relative">
+          <Headphones className="w-16 h-16 text-[#333] stroke-[1.5]" />
+          <div className="absolute inset-0 flex items-center justify-center pt-5">
+            {/* Brain/Face abstraction can be handled with SVGs if needed, using Headphones as base */}
+          </div>
+        </div>
+        <span className="text-[#333] text-2xl font-black tracking-tighter uppercase">
+          SHYAM
+        </span>
+      </motion.div>
 
-      {/* Grain Texture Overlay */}
-      <div className="absolute inset-0 z-10 pointer-events-none opacity-[0.03] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-
-      {/* Dark Vigenette & Gradient Overlays */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#050505] via-transparent to-[#050505] opacity-80" />
-      <div className="absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_100%)] opacity-60" />
-
-      {/* Subtle Blue Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] z-10 pointer-events-none" />
-
-      {/* Main Content */}
-      <div className="relative z-20 flex flex-col items-center text-center px-6 max-w-screen-2xl mx-auto w-full">
-        
-        {/* Top Label */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <div className="w-1 h-1 rounded-full bg-primary" />
-          <span className="text-white/40 text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase">
-            PODCAST WITH SHYAM
-          </span>
-        </motion.div>
-
-        {/* Giant Masked Heading */}
-        <div className="relative mb-12 select-none pointer-events-none">
+      {/* Main Masked Heading Container */}
+      <div className="relative z-20 flex flex-col items-center text-center px-6 w-full max-w-screen-2xl">
+        <div className="relative w-full select-none">
           <AnimatePresence mode="wait">
-            <motion.h1
+            <motion.div
               key={currentIndex}
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-              className="text-transparent bg-clip-text text-[14vw] md:text-[11vw] lg:text-[13vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center bg-cover bg-center transition-all duration-1000"
-              style={{ 
-                backgroundImage: `url('${slides[currentIndex]}')`,
-                WebkitBackgroundClip: 'text'
-              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.5, ease: "easeInOut" }}
+              className="absolute inset-0 z-10 pointer-events-none"
             >
-              PODCAST <br />
-              WITH SHYAM
-            </motion.h1>
+              {/* This div provides the image for the text mask */}
+              <motion.div 
+                animate={{ scale: [1, 1.05] }}
+                transition={{ duration: 5, ease: "linear" }}
+                className="w-full h-full bg-cover bg-center"
+                style={{ 
+                  backgroundImage: `url('${slides[currentIndex]}')`,
+                  display: 'none' // Hidden, used by text mask below
+                }}
+              />
+            </motion.div>
           </AnimatePresence>
+
+          {/* Masked Text: The core "Pixel to Pixel" feature */}
+          <motion.h1
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="text-transparent bg-clip-text text-[14vw] md:text-[11vw] lg:text-[12vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center transition-all duration-1000 select-none"
+            style={{ 
+              backgroundImage: `url('${slides[currentIndex]}')`,
+              WebkitBackgroundClip: 'text',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              fontWeight: 900
+            }}
+          >
+            PODCAST <br />
+            WITH SHYAM
+          </motion.h1>
           
-          {/* Subtle text shadow/glow fallback for readability */}
-          <div className="absolute inset-0 -z-10 text-[14vw] md:text-[11vw] lg:text-[13vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center text-white/5 blur-sm">
+          {/* Subtle drop shadow/depth layer for the mask edges */}
+          <div className="absolute inset-0 -z-10 text-[14vw] md:text-[11vw] lg:text-[12vw] font-[900] tracking-[-0.05em] leading-[0.85] uppercase text-center text-black/5 blur-[2px]">
             PODCAST <br />
             WITH SHYAM
           </div>
         </div>
-
-        {/* Description */}
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="text-white/40 text-sm md:text-lg font-medium max-w-[600px] leading-relaxed mb-14"
-        >
-          Real conversations on politics, society, governance <br className="hidden md:block" /> and the stories shaping India.
-        </motion.p>
-
-        {/* CTA Area */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          viewport={{ once: true }}
-          className="flex flex-col md:flex-row items-center gap-6"
-        >
-          <Button 
-            className="bg-white text-black hover:bg-white/90 rounded-full px-10 h-14 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 border-none"
-          >
-            <Play className="w-4 h-4 fill-current mr-2" />
-            WATCH EPISODES
-          </Button>
-          <Button 
-            variant="outline"
-            className="border-white/10 text-white hover:bg-white/5 rounded-full px-10 h-14 text-[13px] font-bold transition-all hover:border-white/20"
-          >
-            EXPLORE CHANNEL
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Button>
-        </motion.div>
-
       </div>
 
-      {/* Bottom Cinematic Accent */}
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#050505] to-transparent z-30" />
+      {/* Decorative Side Element (External Link Icon as seen in ref) */}
+      <div className="absolute right-8 top-1/2 -translate-y-1/2 opacity-20 hidden md:block">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </div>
+
     </section>
-  )
+  );
 }
