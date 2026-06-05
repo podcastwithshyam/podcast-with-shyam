@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from "react"
@@ -30,6 +29,15 @@ export function GreetingScene() {
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-8">
         <div className="flex items-center justify-between">
+          {/* Mobile Menu Trigger - Shifted to Left */}
+          <button 
+            onClick={toggleMenu}
+            className="md:hidden mr-auto text-white/70 hover:text-white transition-colors"
+            aria-label="Toggle Menu"
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-6 lg:gap-12">
             {navLinks.map((link) => (
@@ -42,15 +50,6 @@ export function GreetingScene() {
               </a>
             ))}
           </div>
-
-          {/* Mobile Menu Trigger */}
-          <button 
-            onClick={toggleMenu}
-            className="md:hidden ml-auto text-white/70 hover:text-white transition-colors"
-            aria-label="Toggle Menu"
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
         </div>
       </nav>
 
@@ -61,7 +60,7 @@ export function GreetingScene() {
       )}>
         <button 
           onClick={toggleMenu}
-          className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors"
+          className="absolute top-8 left-8 text-white/50 hover:text-white transition-colors"
         >
           <X className="w-8 h-8" />
         </button>
