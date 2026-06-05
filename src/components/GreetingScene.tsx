@@ -63,7 +63,7 @@ export function GreetingScene() {
             </h1>
             
             <p className="text-white/60 text-sm md:text-lg font-medium max-w-[480px] leading-relaxed drop-shadow-md">
-              Actionable conversations on science, mindset and everything that makes us better.
+              Ground-level conversations beyond news debates and noise.
             </p>
           </div>
 
