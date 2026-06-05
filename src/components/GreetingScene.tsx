@@ -29,7 +29,7 @@ export function GreetingScene() {
 
       {/* Content Container */}
       <div className="relative z-20 w-full max-w-screen-2xl mx-auto px-8 md:px-16 lg:px-24">
-        <div className="max-w-lg space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
+        <div className="max-w-2xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
           
           {/* Premium Pill Badge */}
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-1.5 rounded-full backdrop-blur-md">
@@ -44,10 +44,11 @@ export function GreetingScene() {
 
           {/* Editorial Headline */}
           <div className="space-y-4">
-            <h1 className="text-white text-5xl md:text-6xl lg:text-[5.5rem] font-[800] tracking-[-0.05em] leading-[0.9] drop-shadow-2xl uppercase">
+            <h1 className="text-white text-6xl md:text-8xl lg:text-[7rem] font-[800] tracking-[-0.05em] leading-[0.85] drop-shadow-2xl uppercase">
+              Build.<br />
+              Evolve.<br />
               Think.<br />
-              Grow.<br />
-              Repeat<span className="text-primary">.</span>
+              Grow<span className="text-primary">.</span>
             </h1>
             
             <p className="text-white/60 text-sm md:text-lg font-medium max-w-[380px] leading-relaxed drop-shadow-md">
