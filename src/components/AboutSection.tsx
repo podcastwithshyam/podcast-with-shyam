@@ -48,11 +48,11 @@ const stats = [
 
 export function AboutSection() {
   return (
-    <section className="relative w-full bg-black pt-10 pb-16 lg:pt-16 lg:pb-24 px-8 md:px-16 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto space-y-12">
+    <section className="relative w-full bg-black pt-0 pb-16 lg:pt-0 lg:pb-24 px-8 md:px-16 lg:px-24">
+      <div className="max-w-screen-2xl mx-auto space-y-10">
         
         {/* Top Header Label */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 pt-6 lg:pt-10">
           <span className="text-primary text-[10px] font-bold tracking-[0.2em] uppercase">
             ABOUT
           </span>
