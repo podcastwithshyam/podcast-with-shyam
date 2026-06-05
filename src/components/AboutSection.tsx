@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from "react"
@@ -52,11 +53,11 @@ export function AboutSection() {
       <div className="max-w-screen-2xl mx-auto space-y-10">
         
         {/* Top Header Label */}
-        <div className="flex items-center gap-2 pt-6 lg:pt-10">
+        <div className="flex items-center gap-2 pt-0 lg:pt-0">
+          <div className="w-1 h-1 rounded-full bg-primary" />
           <span className="text-primary text-[10px] font-bold tracking-[0.2em] uppercase">
             ABOUT
           </span>
-          <div className="w-1 h-1 rounded-full bg-primary" />
         </div>
 
         {/* Main Content Grid */}
@@ -65,9 +66,9 @@ export function AboutSection() {
           {/* Left Column: Title & Intro */}
           <div className="space-y-6">
             <h2 className="text-white text-4xl lg:text-6xl font-[800] tracking-[-0.04em] leading-[1.1] uppercase">
-              ABOUT <br />
+              <span className="text-primary">.</span>ABOUT <br />
               THE <br />
-              PODCAST<span className="text-primary">.</span>
+              PODCAST
             </h2>
             <p className="text-white/40 text-base md:text-lg font-medium max-w-md leading-relaxed">
               Podcast With Shyam is a platform for real conversations on politics, governance, society and the issues that shape our country.
