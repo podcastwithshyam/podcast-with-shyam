@@ -4,7 +4,7 @@ import React from "react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Button } from "@/components/ui/button"
-import { Play, ArrowRight, Mic2 } from "lucide-react"
+import { Play, ArrowRight } from "lucide-react"
 
 export function GreetingScene() {
   const heroImage = PlaceHolderImages.find(img => img.id === "hero-main") || PlaceHolderImages[0];
@@ -25,44 +25,45 @@ export function GreetingScene() {
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-12 lg:px-16 py-10">
-        <div className="max-w-xl space-y-8 animate-in fade-in slide-in-from-left-8 duration-1000">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-12 lg:px-16">
+        <div className="max-w-xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
           
-          {/* Top Label */}
-          <div className="flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-1000">
-            <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-2.5 py-1 rounded-full backdrop-blur-md">
-              <Mic2 className="w-3.5 h-3.5 text-primary" />
-              <span className="text-[10px] font-bold tracking-[0.15em] text-primary uppercase">New Episodes</span>
-            </div>
-            <span className="text-[10px] font-semibold tracking-[0.1em] text-white/60 uppercase">
+          {/* Premium Pill Badge */}
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 px-3 py-1 rounded-full backdrop-blur-md">
+            <span className="text-[10px] font-bold tracking-[0.2em] text-primary uppercase">
+              New Episodes
+            </span>
+            <div className="w-1 h-1 rounded-full bg-primary/40" />
+            <span className="text-[10px] font-semibold tracking-[0.1em] text-white/50 uppercase">
               Mon & Thu
             </span>
           </div>
 
-          {/* Headline */}
-          <div className="space-y-3">
-            <h1 className="text-white text-4xl md:text-5xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] drop-shadow-2xl">
-              Better <br />
-              everyday<span className="text-primary">.</span>
+          {/* Editorial Headline */}
+          <div className="space-y-4">
+            <h1 className="text-white text-5xl md:text-6xl lg:text-[5.5rem] font-[800] tracking-[-0.04em] leading-[0.9] drop-shadow-2xl uppercase">
+              Think.<br />
+              Grow.<br />
+              Repeat<span className="text-primary">.</span>
             </h1>
-            <div className="w-12 h-1 bg-primary/40 rounded-full" />
-            <p className="text-white/90 text-sm md:text-lg font-medium max-w-md leading-relaxed drop-shadow-md">
-              Science-backed conversations on mindset, performance and life.
+            
+            <p className="text-white/60 text-sm md:text-lg font-medium max-w-[360px] leading-relaxed drop-shadow-md">
+              Science-backed conversations on performance, mindset and personal growth.
             </p>
           </div>
 
-          {/* Actions */}
-          <div className="flex flex-wrap items-center gap-6 pt-2">
+          {/* Refined Actions Group */}
+          <div className="flex items-center gap-5 pt-2">
             <Button 
               size="lg"
-              className="bg-primary hover:bg-primary/90 text-white rounded-full px-8 h-12 text-sm font-bold transition-all hover:scale-105 active:scale-95 shadow-xl shadow-primary/20 border-none"
+              className="bg-white hover:bg-white/90 text-black rounded-full px-7 h-11 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-xl border-none"
             >
-              <Play className="w-4 h-4 fill-current mr-2" />
+              <Play className="w-3.5 h-3.5 fill-current mr-2" />
               Listen Now
             </Button>
             
-            <button className="flex items-center gap-2 text-white/80 hover:text-white font-bold text-[11px] uppercase tracking-[0.1em] transition-colors group">
-              Episodes
+            <button className="flex items-center gap-1.5 text-white/70 hover:text-white font-bold text-[12px] uppercase tracking-[0.05em] transition-colors group">
+              Browse Episodes
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
