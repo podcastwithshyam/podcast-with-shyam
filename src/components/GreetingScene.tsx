@@ -32,11 +32,11 @@ export function GreetingScene() {
           {/* Mobile Menu Trigger - Shifted to Left with premium 2-line minimalist icon */}
           <button 
             onClick={toggleMenu}
-            className="md:hidden mr-auto text-white/70 hover:text-white transition-colors flex items-center justify-center p-2"
+            className="md:hidden mr-auto text-white/70 hover:text-white transition-all flex items-center justify-center p-2 relative z-[110]"
             aria-label="Toggle Menu"
           >
             {isMenuOpen ? (
-              <X className="w-6 h-6" />
+              <X className="w-8 h-8 animate-in spin-in-90 duration-300" />
             ) : (
               <svg 
                 width="28" 
@@ -46,10 +46,10 @@ export function GreetingScene() {
                 stroke="currentColor" 
                 strokeWidth="1.5" 
                 strokeLinecap="round" 
-                className="w-8 h-auto"
+                className="w-8 h-auto animate-in fade-in duration-300"
               >
-                <line x1="2" y1="4" x2="26" y2="4" />
-                <line x1="2" y1="12" x2="16" y2="12" />
+                <line x1="4" y1="4" x2="24" y2="4" />
+                <line x1="4" y1="12" x2="24" y2="12" />
               </svg>
             )}
           </button>
@@ -74,13 +74,6 @@ export function GreetingScene() {
         "fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl transition-all duration-500 ease-in-out md:hidden flex flex-col items-center justify-center p-8",
         isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       )}>
-        <button 
-          onClick={toggleMenu}
-          className="absolute top-8 left-8 text-white/50 hover:text-white transition-colors"
-        >
-          <X className="w-8 h-8" />
-        </button>
-
         <div className="flex flex-col items-center gap-8">
           {navLinks.map((link, i) => (
             <a
