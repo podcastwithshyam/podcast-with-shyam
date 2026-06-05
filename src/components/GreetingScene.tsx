@@ -94,6 +94,7 @@ export function GreetingScene() {
             fill
             className="object-cover"
             priority
+            unoptimized={mobileHero.imageUrl.startsWith('/')}
             data-ai-hint="portrait portrait"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />

@@ -9,7 +9,7 @@
     {
       "id": "hero-mobile",
       "description": "Custom mobile version hero image",
-      "imageUrl": "https://picsum.photos/seed/mobile1/800/1200",
+      "imageUrl": "/mobile-version.png",
       "imageHint": "portrait portrait"
     },
     {
