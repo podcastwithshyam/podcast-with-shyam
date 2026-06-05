@@ -101,10 +101,13 @@ export function GreetingScene() {
         {/* Secondary Close Icon in Overlay */}
         <button 
           onClick={() => setIsMenuOpen(false)}
-          className="absolute top-10 right-8 text-white/20 hover:text-white transition-colors"
+          className="absolute top-10 right-8 text-white/20 hover:text-white transition-all duration-500 hover:rotate-180 hover:scale-110 active:scale-90"
           aria-label="Close Menu"
         >
-          <X className="w-10 h-10" />
+          <X className={cn(
+            "w-10 h-10 transition-transform duration-700 ease-out",
+            isMenuOpen ? "animate-in fade-in zoom-in-75 spin-in-90 duration-1000" : ""
+          )} />
         </button>
 
         <div className="flex flex-col items-center gap-10">
