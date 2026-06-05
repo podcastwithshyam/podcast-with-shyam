@@ -35,8 +35,8 @@ export function FeaturesMarquee() {
         {/* Label */}
         <div className="flex items-center gap-6 animate-in fade-in duration-1000">
           <div className="h-[1px] w-8 bg-primary/30" />
-          <h2 className="text-white/30 text-[10px] font-bold tracking-[0.5em] uppercase">
-            T H E M E S
+          <h2 className="text-white text-[10px] font-bold tracking-[0.5em] uppercase">
+            E X P L O R E
           </h2>
           <div className="h-[1px] w-8 bg-primary/30" />
         </div>
