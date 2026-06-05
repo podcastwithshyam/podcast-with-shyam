@@ -2,14 +2,13 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 
 const images = [
-  '/sliders/#1.png',
-  '/sliders/#2.png',
-  '/sliders/#3.png',
-  '/sliders/#4.png',
-  '/sliders/#5.png',
+  '/sliders/%231.png',
+  '/sliders/%232.png',
+  '/sliders/%233.png',
+  '/sliders/%234.png',
+  '/sliders/%235.png',
 ];
 
 export function ShowcaseSection() {
@@ -34,7 +33,7 @@ export function ShowcaseSection() {
 
           {/* Marquee Track */}
           <div className="flex w-fit animate-marquee-reverse whitespace-nowrap hover:[animation-play-state:paused] transition-all duration-500">
-            {/* Double the images for seamless loop */}
+            {/* Triple the images for seamless loop at very slow speeds */}
             {[...images, ...images, ...images].map((src, index) => (
               <div 
                 key={index} 
