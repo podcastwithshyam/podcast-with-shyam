@@ -6,6 +6,8 @@ import { Youtube, ArrowRight, Quote } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function FinalCTA() {
+  const youtubeUrl = "https://www.youtube.com/@podcastwithshyam7";
+
   return (
     <section className="relative w-full bg-[#050505] py-32 lg:py-48 px-8 md:px-16 lg:px-24 overflow-hidden border-t border-white/5">
       {/* Background Atmosphere */}
@@ -75,21 +77,25 @@ export function FinalCTA() {
           transition={{ delay: 0.4 }}
           className="flex flex-col sm:flex-row items-center gap-6 mb-12"
         >
-          <Button 
-            size="lg"
-            className="bg-[#0057FF] hover:bg-[#0057FF]/90 text-white rounded-full px-12 h-16 text-[13px] font-black uppercase tracking-[0.2em] transition-all group"
-          >
-            <Youtube className="w-5 h-5 mr-3" />
-            Watch On YouTube
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-          </Button>
-          <Button 
-            variant="outline"
-            size="lg"
-            className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-full px-12 h-16 text-[13px] font-black uppercase tracking-[0.2em] transition-all"
-          >
-            Explore Episodes
-          </Button>
+          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+            <Button 
+              size="lg"
+              className="bg-[#0057FF] hover:bg-[#0057FF]/90 text-white rounded-full px-12 h-16 text-[13px] font-black uppercase tracking-[0.2em] transition-all group"
+            >
+              <Youtube className="w-5 h-5 mr-3" />
+              Watch On YouTube
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
+          <a href="#episodes">
+            <Button 
+              variant="outline"
+              size="lg"
+              className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-full px-12 h-16 text-[13px] font-black uppercase tracking-[0.2em] transition-all"
+            >
+              Explore Episodes
+            </Button>
+          </a>
         </motion.div>
 
         {/* Micro Trust */}
