@@ -1,6 +1,6 @@
 "use client"
 
-import React from "react"
+import React, { useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
@@ -52,13 +52,34 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
     },
   })
 
+  // Handle back button to close form
+  useEffect(() => {
+    if (!isOpen) return;
+
+    // Push a dummy state to history so we can catch the back button
+    window.history.pushState({ contactDialogOpen: true }, "");
+
+    const handlePopState = () => {
+      // If user presses back, close the dialog
+      onClose();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+      // If the dialog was closed by UI (not back button), remove the history entry
+      if (window.history.state?.contactDialogOpen) {
+        window.history.back();
+      }
+    };
+  }, [isOpen, onClose]);
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // Construct mailto link to send email to Shyam
     const recipient = "tshyam431@gmail.com";
     const body = `Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\n\nMessage:\n${values.message}`;
     const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
     
-    // Open the user's email client
     window.location.href = mailtoLink;
 
     toast({
@@ -74,7 +95,7 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="w-[92vw] sm:max-w-[550px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[20px] sm:rounded-[32px] h-fit max-h-[90vh] [&>button]:hidden">
-        {/* Custom Big Close Button (Top Right) */}
+        {/* Big Responsive Close Button (Top Right) */}
         <button 
           onClick={onClose}
           className="absolute top-4 right-4 z-[60] w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 group active:scale-90"
@@ -208,7 +229,7 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
                     <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-2 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </Button>
 
-                  {/* Responsive Close Button at bottom */}
+                  {/* Secondary Close Button at bottom */}
                   <Button 
                     type="button"
                     variant="ghost"
