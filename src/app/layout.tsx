@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hélo | Cinematic Greetings',
-  description: 'A high-impact, minimalist display for personalized greetings.',
+  title: 'Podcast With Shyam',
+  description: 'Real Stories. Meaningful Conversations.',
 };
 
 export default function RootLayout({
