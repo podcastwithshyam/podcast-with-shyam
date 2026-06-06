@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/AboutSection"
 import { FoundationSection } from "@/components/FoundationSection"
 import { ShowcaseSection } from "@/components/ShowcaseSection"
 import { FeaturedEpisodes } from "@/components/FeaturedEpisodes"
+import { HostSection } from "@/components/HostSection"
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <AboutSection />
       <FoundationSection />
       <FeaturedEpisodes />
+      <HostSection />
       <ShowcaseSection />
     </main>
   )
