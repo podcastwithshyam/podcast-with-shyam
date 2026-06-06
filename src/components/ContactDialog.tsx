@@ -53,12 +53,20 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
   })
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values)
+    // Construct mailto link to send email to Shyam
+    const recipient = "tshyam431@gmail.com";
+    const body = `Name: ${values.name}\nEmail: ${values.email}\nPhone: ${values.phone}\n\nMessage:\n${values.message}`;
+    const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`;
+    
+    // Open the user's email client
+    window.location.href = mailtoLink;
+
     toast({
-      title: "Message Sent Successfully",
-      description: "Shyam will get back to you shortly.",
+      title: "Opening Email Client",
+      description: "We are preparing your message for Shyam.",
       variant: "default",
     })
+    
     form.reset()
     onClose()
   }
