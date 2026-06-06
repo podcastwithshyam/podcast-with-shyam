@@ -52,13 +52,21 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
     },
   })
 
+  // Update default subject when type changes
+  useEffect(() => {
+    form.setValue("subject", type === "guest" ? "Proposal to become a guest" : "General Inquiry");
+  }, [type, form]);
+
   // Handle back button to close form
   useEffect(() => {
     if (!isOpen) return;
 
-    window.history.pushState({ contactDialogOpen: true }, "");
+    // Push a custom state to the history
+    const stateId = "contact-dialog-active";
+    window.history.pushState({ stateId }, "");
 
-    const handlePopState = () => {
+    const handlePopState = (e: PopStateEvent) => {
+      // Close the dialog if the user navigated back
       onClose();
     };
 
@@ -66,7 +74,9 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
-      if (window.history.state?.contactDialogOpen) {
+      // If the component unmounts OR isOpen becomes false but the state is still in history (user clicked X or submit)
+      // then we must remove the custom history state to avoid breaking future "back" actions.
+      if (window.history.state?.stateId === stateId) {
         window.history.back();
       }
     };

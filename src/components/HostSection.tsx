@@ -186,14 +186,12 @@ export function HostSection() {
           </div>
         </div>
 
-        {/* Forms */}
-        {activeDialog && (
-          <ContactDialog 
-            isOpen={!!activeDialog} 
-            onClose={closeDialog} 
-            type={activeDialog} 
-          />
-        )}
+        {/* Forms - Rendered outside to keep mounted state for smooth transitions */}
+        <ContactDialog 
+          isOpen={!!activeDialog} 
+          onClose={closeDialog} 
+          type={activeDialog || "contact"} 
+        />
 
       </div>
     </section>
