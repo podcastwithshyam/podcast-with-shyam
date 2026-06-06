@@ -64,9 +64,9 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="w-[92vw] sm:max-w-[550px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[20px] sm:rounded-[32px] max-h-[90vh] sm:max-h-[90vh]">
-        <ScrollArea className="h-full max-h-[90vh]">
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="w-[92vw] sm:max-w-[550px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[20px] sm:rounded-[32px] h-fit max-h-[90vh]">
+        <ScrollArea className="w-full h-full max-h-[90vh]">
           <div className="relative p-5 sm:p-8 lg:p-10">
             {/* Atmosphere Background */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
