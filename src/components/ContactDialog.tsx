@@ -23,7 +23,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/hooks/use-toast"
-import { Send } from "lucide-react"
+import { Send, X } from "lucide-react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
 const formSchema = z.object({
@@ -74,12 +74,21 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="w-[92vw] sm:max-w-[550px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[20px] sm:rounded-[32px] h-fit max-h-[90vh] [&>button]:hidden">
+        {/* Custom Big Close Button (Top Right) */}
+        <button 
+          onClick={onClose}
+          className="absolute top-4 right-4 z-[60] w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 group active:scale-90"
+          aria-label="Close dialog"
+        >
+          <X className="w-5 h-5 transition-transform duration-500 group-hover:rotate-90" />
+        </button>
+
         <ScrollArea className="w-full h-full max-h-[90vh]">
           <div className="relative p-5 sm:p-8 lg:p-10">
             {/* Atmosphere Background */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
             
-            <DialogHeader className="relative z-10 mb-5 sm:mb-8">
+            <DialogHeader className="relative z-10 mb-5 sm:mb-8 pr-12">
               <div className="flex items-center gap-2 mb-2 sm:mb-4">
                 <div className="w-1 h-1 rounded-full bg-primary" />
                 <span className="text-primary text-[8px] sm:text-[10px] font-bold tracking-[0.4em] uppercase">
@@ -190,13 +199,23 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
                   )}
                 />
 
-                <div className="pt-2 sm:pt-4 pb-1 sm:pb-2">
+                <div className="pt-2 sm:pt-4 pb-1 sm:pb-2 flex flex-col gap-3">
                   <Button 
                     type="submit" 
                     className="w-full bg-primary hover:bg-primary/90 text-white rounded-full h-11 sm:h-14 text-[10px] sm:text-[13px] font-black uppercase tracking-[0.2em] transition-all group shadow-[0_20px_40px_rgba(0,87,255,0.2)]"
                   >
                     Send Message
                     <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-2 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </Button>
+
+                  {/* Responsive Close Button at bottom */}
+                  <Button 
+                    type="button"
+                    variant="ghost"
+                    onClick={onClose}
+                    className="w-full text-white/30 hover:text-white hover:bg-white/5 rounded-full h-10 sm:h-12 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
+                  >
+                    Close Form
                   </Button>
                 </div>
               </form>
