@@ -13,13 +13,12 @@ const images = [
 
 export function ShowcaseSection() {
   return (
-    <section className="relative w-full py-[20rem] lg:py-[32rem] bg-white overflow-hidden border-b border-black/5 isolation-isolate">
+    <section className="relative w-full py-40 lg:py-[32rem] bg-white overflow-hidden border-b border-black/5 isolation-isolate">
       {/* 
         Background Layer: The moving images. 
         Sliding Right to Left (animate-marquee).
-        Shifted down on mobile (top-48) as requested.
       */}
-      <div className="absolute inset-x-0 bottom-0 top-48 md:top-0 z-0">
+      <div className="absolute inset-x-0 bottom-0 top-0 z-0">
         <div 
           className="flex w-fit h-full animate-marquee whitespace-nowrap"
           style={{ animationDuration: '300s' }}
@@ -46,9 +45,8 @@ export function ShowcaseSection() {
         - bg-white: The solid background that hides the images.
         - mix-blend-screen: This blend mode treats White as opaque (hides backdrop) 
           and Black as transparent (reveals backdrop).
-        - px-6 md:px-0: Added side margin for mobile view.
       */}
-      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center space-y-12 lg:space-y-24 mix-blend-screen pointer-events-none select-none px-6 md:px-0">
+      <div className="absolute inset-0 z-10 bg-white flex flex-col items-center justify-center space-y-8 lg:space-y-24 mix-blend-screen pointer-events-none select-none px-6 md:px-0">
         
         {/* Subtle Section Label */}
         <div className="flex items-center gap-4">
