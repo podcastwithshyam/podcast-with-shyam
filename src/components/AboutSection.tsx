@@ -49,11 +49,11 @@ const stats = [
 
 export function AboutSection() {
   return (
-    <section className="relative w-full bg-black pt-0 pb-16 lg:pt-0 lg:pb-24 px-8 md:px-16 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto space-y-10">
+    <section className="relative w-full bg-black pt-20 pb-16 lg:pt-32 lg:pb-24 px-8 md:px-16 lg:px-24">
+      <div className="max-w-screen-2xl mx-auto space-y-12 lg:space-y-16">
         
         {/* Top Header Label */}
-        <div className="flex items-center gap-2 pt-0 lg:pt-0">
+        <div className="flex items-center gap-2">
           <div className="w-1 h-1 rounded-full bg-primary" />
           <span className="text-primary text-[10px] font-bold tracking-[0.2em] uppercase">
             ABOUT
@@ -64,8 +64,8 @@ export function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           
           {/* Left Column: Title & Intro */}
-          <div className="space-y-6">
-            <h2 className="text-white text-4xl lg:text-6xl font-[800] tracking-[-0.04em] leading-[1.1] uppercase">
+          <div className="space-y-6 lg:space-y-8">
+            <h2 className="text-white text-4xl lg:text-7xl font-[800] tracking-[-0.04em] leading-[1.1] uppercase">
               <span className="text-primary">.</span>ABOUT <br />
               THE <br />
               PODCAST
@@ -102,22 +102,22 @@ export function AboutSection() {
         </div>
 
         {/* Bottom Stats Card */}
-        <div className="mt-16 p-8 lg:p-14 border border-white/5 rounded-2xl bg-[#050505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-6">
+        <div className="mt-16 lg:mt-24 p-8 lg:p-14 border border-white/5 rounded-2xl bg-[#050505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {stats.map((stat, idx) => (
               <div key={idx} className="space-y-4">
                 <div className="mb-4 opacity-80">
                   {stat.icon}
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-white text-4xl font-[800] tracking-tight">
+                  <h3 className="text-white text-4xl lg:text-5xl font-[800] tracking-tight">
                     {stat.number}
                   </h3>
                   <p className="text-white/30 text-[9px] font-black tracking-[0.25em] uppercase">
                     {stat.label}
                   </p>
                 </div>
-                <p className="text-white/40 text-[14px] font-medium leading-relaxed max-w-[180px]">
+                <p className="text-white/40 text-[14px] font-medium leading-relaxed max-w-[200px]">
                   {stat.description}
                 </p>
               </div>
