@@ -2,6 +2,7 @@
 "use client"
 
 import React from "react"
+import { motion } from "framer-motion"
 import { Mic, Users, Target, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -26,18 +27,29 @@ export function AboutSection() {
       <div className="max-w-screen-2xl mx-auto space-y-12 lg:space-y-16">
         
         {/* Top Header Label */}
-        <div className="flex items-center gap-2">
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex items-center gap-2"
+        >
           <div className="w-1 h-1 rounded-full bg-primary" />
           <span className="text-primary text-[10px] font-bold tracking-[0.2em] uppercase">
             ABOUT
           </span>
-        </div>
+        </motion.div>
 
         {/* Main Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           
           {/* Left Column: Title & Intro */}
-          <div className="space-y-6 lg:space-y-8">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="space-y-6 lg:space-y-8"
+          >
             <h2 className="text-white text-4xl lg:text-7xl font-[800] tracking-[-0.04em] leading-[1.1] uppercase">
               ABOUT <br />
               THE <br />
@@ -56,13 +68,17 @@ export function AboutSection() {
                 <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Feature List */}
           <div className="space-y-0">
             {features.map((feature, idx) => (
-              <div 
+              <motion.div 
                 key={idx} 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.15 }}
                 className={`flex items-start gap-6 py-6 lg:py-8 ${idx !== features.length - 1 ? 'border-b border-white/5' : ''}`}
               >
                 <div className="mt-1 shrink-0">
@@ -71,7 +87,7 @@ export function AboutSection() {
                 <p className="text-white/60 text-base lg:text-lg leading-relaxed font-medium">
                   {feature.text}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

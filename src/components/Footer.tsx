@@ -33,15 +33,38 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const containerVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        staggerChildren: 0.1,
+        duration: 0.8
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: { opacity: 1, y: 0 }
+  };
+
   return (
     <footer className="relative w-full bg-[#050505] border-t border-white/10 pt-24 pb-12 px-8 md:px-16 lg:px-24 overflow-hidden">
       <div className="max-w-screen-2xl mx-auto">
         
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 lg:gap-24 mb-24">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-16 lg:gap-24 mb-24"
+        >
           
           {/* Column 1: Brand Area */}
-          <div className="lg:col-span-4 space-y-8">
+          <motion.div variants={itemVariants} className="lg:col-span-4 space-y-8">
             <div className="space-y-4">
               <h3 className="text-white text-xl font-black tracking-[0.2em] uppercase">
                 PODCAST WITH SHYAM
@@ -67,10 +90,10 @@ export function Footer() {
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Column 2: Navigation */}
-          <div className="lg:col-span-2 space-y-8">
+          <motion.div variants={itemVariants} className="lg:col-span-2 space-y-8">
             <h4 className="text-white text-[11px] font-black tracking-[0.4em] uppercase opacity-40">
               NAVIGATION
             </h4>
@@ -87,10 +110,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Column 3: Topics */}
-          <div className="lg:col-span-3 space-y-8">
+          <motion.div variants={itemVariants} className="lg:col-span-3 space-y-8">
             <h4 className="text-white text-[11px] font-black tracking-[0.4em] uppercase opacity-40">
               EXPLORE TOPICS
             </h4>
@@ -105,10 +128,10 @@ export function Footer() {
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Column 4: Contact */}
-          <div className="lg:col-span-3 space-y-8">
+          <motion.div variants={itemVariants} className="lg:col-span-3 space-y-8">
             <h4 className="text-white text-[11px] font-black tracking-[0.4em] uppercase opacity-40">
               GET IN TOUCH
             </h4>
@@ -147,18 +170,29 @@ export function Footer() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Divider */}
         <div className="w-full h-[1px] bg-white/5 mb-16" />
 
         {/* Brand Statement */}
         <div className="flex flex-col items-center text-center space-y-6 mb-16">
-          <div className="w-12 h-[1px] bg-[#0057FF]" />
-          <h2 className="text-white/20 text-4xl md:text-6xl lg:text-7xl font-[900] tracking-[-0.04em] leading-none uppercase">
+          <motion.div 
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            className="w-12 h-[1px] bg-[#0057FF] mb-8" 
+          />
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+            className="text-white/20 text-4xl md:text-6xl lg:text-7xl font-[900] tracking-[-0.04em] leading-none uppercase"
+          >
             WHERE VOICES <br /> CREATE CHANGE.
-          </h2>
+          </motion.h2>
         </div>
 
         {/* Bottom Bar */}
