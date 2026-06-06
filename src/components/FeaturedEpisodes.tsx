@@ -101,6 +101,8 @@ const EpisodeCard = ({ episode }: { episode: typeof episodes[0] }) => {
 }
 
 export function FeaturedEpisodes() {
+  const youtubeUrl = "https://www.youtube.com/@podcastwithshyam7";
+
   return (
     <section id="episodes" className="relative w-full bg-transparent py-20 lg:py-32 px-8 md:px-16 lg:px-24 border-t border-white/5 overflow-hidden">
       <div className="max-w-screen-2xl mx-auto space-y-16">
@@ -140,14 +142,16 @@ export function FeaturedEpisodes() {
             Discover More Conversations That Inform, Inspire and Create Impact.
           </h4>
 
-          <Button 
-            variant="outline"
-            size="lg"
-            className="border-white/10 hover:border-primary/50 text-white bg-transparent rounded-full px-10 h-14 text-[12px] font-black uppercase tracking-[0.2em] transition-all group"
-          >
-            View All Episodes
-            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-          </Button>
+          <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+            <Button 
+              variant="outline"
+              size="lg"
+              className="border-white/10 hover:border-primary/50 text-white bg-transparent rounded-full px-10 h-14 text-[12px] font-black uppercase tracking-[0.2em] transition-all group"
+            >
+              View All Episodes
+              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </a>
         </div>
 
       </div>
