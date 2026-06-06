@@ -21,6 +21,8 @@ const features = [
 ];
 
 export function AboutSection() {
+  const youtubeUrl = "https://www.youtube.com/@podcastwithshyam7";
+
   return (
     <section id="about" className="relative w-full bg-black pt-28 pb-16 lg:pt-40 lg:pb-24 px-8 md:px-16 lg:px-24">
       <div className="max-w-screen-2xl mx-auto space-y-12 lg:space-y-16">
@@ -58,14 +60,16 @@ export function AboutSection() {
               Podcast With Shyam is a platform for real conversations on politics, governance, society and the issues that shape our country.
             </p>
             <div className="pt-4">
-              <Button 
-                variant="outline"
-                size="lg"
-                className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-none px-6 h-12 text-[12px] font-bold uppercase tracking-widest transition-all group"
-              >
-                Listen to Episodes
-                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-              </Button>
+              <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+                <Button 
+                  variant="outline"
+                  size="lg"
+                  className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-none px-6 h-12 text-[12px] font-bold uppercase tracking-widest transition-all group"
+                >
+                  Listen to Episodes
+                  <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </a>
             </div>
           </motion.div>
 
