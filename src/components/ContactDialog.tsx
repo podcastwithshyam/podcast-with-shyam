@@ -59,6 +59,7 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
   useEffect(() => {
     if (!isOpen) return;
 
+    // History state management to handle back button
     const stateId = "contact-dialog-active";
     window.history.pushState({ stateId }, "");
 
@@ -70,6 +71,7 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
+      // Only pop the state if we didn't close via the back button (popstate)
       if (window.history.state?.stateId === stateId) {
         window.history.back();
       }
@@ -97,7 +99,7 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="w-[94vw] sm:max-w-[600px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[24px] sm:rounded-[40px] h-[90vh] max-h-[90vh] flex flex-col [&>button]:hidden shadow-2xl">
         
-        {/* BIG SENSITIVE CLOSE BUTTON */}
+        {/* BIG HIGHLY SENSITIVE CLOSE BUTTON */}
         <button 
           onClick={onClose}
           className="absolute top-5 right-5 z-[70] w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 group active:scale-90 touch-none shadow-lg"
@@ -106,8 +108,9 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
           <X className="w-6 h-6 transition-transform duration-500 group-hover:rotate-90" />
         </button>
 
-        <ScrollArea className="flex-1 w-full">
+        <ScrollArea className="flex-1 w-full" data-lenis-prevent>
           <div className="relative p-6 sm:p-10 lg:p-12">
+            {/* Subtle atmosphere glow */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-80 h-80 bg-primary/20 rounded-full blur-[100px] pointer-events-none opacity-50" />
             
             <DialogHeader className="relative z-10 mb-8 sm:mb-12 pr-14">
