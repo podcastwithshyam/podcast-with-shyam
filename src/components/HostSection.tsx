@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from "react"
@@ -159,7 +160,7 @@ export function HostSection() {
         </motion.div>
 
         {/* Bottom CTA */}
-        <div className="pt-24 lg:pt-32 flex flex-col items-center text-center space-y-12">
+        <div id="contact-cta" className="pt-24 lg:pt-32 flex flex-col items-center text-center space-y-12">
           <h4 className="text-white text-3xl md:text-4xl lg:text-5xl font-[900] tracking-[-0.04em] uppercase">
             LET'S CREATE MEANINGFUL <br /> CONVERSATIONS<span className="text-[#0057FF]">.</span>
           </h4>

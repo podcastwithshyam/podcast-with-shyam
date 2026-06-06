@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from "react"
@@ -9,7 +10,7 @@ const navLinks = [
   { name: "About", href: "#about" },
   { name: "Episodes", href: "#episodes" },
   { name: "Meet The Host", href: "#host" },
-  { name: "Contact", href: "#contact" }
+  { name: "Contact", href: "#contact-cta" }
 ];
 
 const topicLinks = [

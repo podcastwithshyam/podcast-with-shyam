@@ -9,11 +9,11 @@ import { Button } from "@/components/ui/button"
 import { Play, X } from "lucide-react"
 
 const navLinks = [
-  { name: "Home", href: "#" },
+  { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
   { name: "Episodes", href: "#episodes" },
   { name: "Host", href: "#host" },
-  { name: "Contact", href: "#contact" }
+  { name: "Contact", href: "#contact-cta" }
 ];
 
 export function GreetingScene() {
