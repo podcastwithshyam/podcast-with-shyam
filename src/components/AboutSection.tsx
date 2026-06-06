@@ -107,21 +107,23 @@ export function AboutSection() {
         <div className="mt-16 lg:mt-24 p-8 lg:p-14 border border-white/5 rounded-2xl bg-[#050505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
             {pillars.map((item, idx) => (
-              <div key={idx} className="space-y-4">
-                <div className="mb-4 opacity-80">
+              <div key={idx} className="space-y-6 flex flex-col items-start text-left">
+                <div className="opacity-80">
                   {item.icon}
                 </div>
-                <div className="space-y-1">
-                  <h3 className="text-white text-2xl lg:text-3xl font-[800] tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-white/30 text-[9px] font-black tracking-[0.25em] uppercase">
-                    {item.label}
+                <div className="space-y-2">
+                  <div className="flex flex-col">
+                    <h3 className="text-white text-2xl lg:text-3xl font-[800] tracking-tight leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-primary text-[10px] font-black tracking-[0.2em] uppercase mt-1">
+                      {item.label}
+                    </p>
+                  </div>
+                  <p className="text-white/40 text-[13px] font-medium leading-relaxed max-w-[240px]">
+                    {item.description}
                   </p>
                 </div>
-                <p className="text-white/40 text-[14px] font-medium leading-relaxed max-w-[200px]">
-                  {item.description}
-                </p>
               </div>
             ))}
           </div>
