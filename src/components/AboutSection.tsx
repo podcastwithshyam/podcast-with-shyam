@@ -49,7 +49,7 @@ const stats = [
 
 export function AboutSection() {
   return (
-    <section className="relative w-full bg-black pt-20 pb-16 lg:pt-32 lg:pb-24 px-8 md:px-16 lg:px-24">
+    <section className="relative w-full bg-black pt-28 pb-16 lg:pt-40 lg:pb-24 px-8 md:px-16 lg:px-24">
       <div className="max-w-screen-2xl mx-auto space-y-12 lg:space-y-16">
         
         {/* Top Header Label */}
@@ -66,9 +66,9 @@ export function AboutSection() {
           {/* Left Column: Title & Intro */}
           <div className="space-y-6 lg:space-y-8">
             <h2 className="text-white text-4xl lg:text-7xl font-[800] tracking-[-0.04em] leading-[1.1] uppercase">
-              <span className="text-primary">.</span>ABOUT <br />
+              ABOUT <br />
               THE <br />
-              PODCAST
+              PODCAST<span className="text-primary">.</span>
             </h2>
             <p className="text-white/40 text-base md:text-lg font-medium max-w-md leading-relaxed">
               Podcast With Shyam is a platform for real conversations on politics, governance, society and the issues that shape our country.
