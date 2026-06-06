@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from "react"
@@ -23,7 +22,7 @@ const features = [
 
 export function AboutSection() {
   return (
-    <section className="relative w-full bg-black pt-28 pb-16 lg:pt-40 lg:pb-24 px-8 md:px-16 lg:px-24">
+    <section id="about" className="relative w-full bg-black pt-28 pb-16 lg:pt-40 lg:pb-24 px-8 md:px-16 lg:px-24">
       <div className="max-w-screen-2xl mx-auto space-y-12 lg:space-y-16">
         
         {/* Top Header Label */}

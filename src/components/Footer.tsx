@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from "react"
@@ -6,12 +5,12 @@ import { motion } from "framer-motion"
 import { Youtube, Instagram, Facebook, Linkedin, MapPin, Mail, Phone, ArrowUpRight } from "lucide-react"
 
 const navLinks = [
-  { name: "Home", href: "#" },
-  { name: "About", href: "#" },
-  { name: "Episodes", href: "#" },
-  { name: "Categories", href: "#" },
-  { name: "Meet The Host", href: "#" },
-  { name: "Contact", href: "#" }
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Episodes", href: "#episodes" },
+  { name: "Categories", href: "#categories" },
+  { name: "Meet The Host", href: "#host" },
+  { name: "Contact", href: "#contact" }
 ];
 
 const topicLinks = [
@@ -51,7 +50,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#050505] border-t border-white/10 pt-24 pb-12 px-8 md:px-16 lg:px-24 overflow-hidden">
+    <footer id="contact" className="relative w-full bg-[#050505] border-t border-white/10 pt-24 pb-12 px-8 md:px-16 lg:px-24 overflow-hidden">
       <div className="max-w-screen-2xl mx-auto">
         
         {/* Main Footer Content */}
@@ -208,7 +207,7 @@ export function Footer() {
             <a href="#" className="text-white/20 hover:text-white text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">
               TERMS OF USE
             </a>
-            <a href="#" className="text-[#0057FF] hover:text-[#0057FF]/80 text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">
+            <a href="https://www.youtube.com/@podcastwithshyam" target="_blank" rel="noopener noreferrer" className="text-[#0057FF] hover:text-[#0057FF]/80 text-[10px] font-bold tracking-[0.2em] uppercase transition-colors">
               YOUTUBE CHANNEL
             </a>
           </div>

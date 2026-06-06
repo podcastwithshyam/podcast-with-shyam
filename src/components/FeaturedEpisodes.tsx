@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from "react"
@@ -103,7 +102,7 @@ const EpisodeCard = ({ episode }: { episode: typeof episodes[0] }) => {
 
 export function FeaturedEpisodes() {
   return (
-    <section className="relative w-full bg-transparent py-20 lg:py-32 px-8 md:px-16 lg:px-24 border-t border-white/5 overflow-hidden">
+    <section id="episodes" className="relative w-full bg-transparent py-20 lg:py-32 px-8 md:px-16 lg:px-24 border-t border-white/5 overflow-hidden">
       <div className="max-w-screen-2xl mx-auto space-y-16">
         
         {/* Header */}

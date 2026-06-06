@@ -1,4 +1,3 @@
-
 "use client"
 
 import React from "react"
@@ -27,7 +26,7 @@ const highlights = [
 
 export function HostSection() {
   return (
-    <section className="relative w-full bg-[#050505] py-24 lg:py-32 px-8 md:px-16 lg:px-24 overflow-hidden border-t border-white/5">
+    <section id="host" className="relative w-full bg-[#050505] py-24 lg:py-32 px-8 md:px-16 lg:px-24 overflow-hidden border-t border-white/5">
       <div className="max-w-screen-2xl mx-auto">
         
         {/* Section Label */}

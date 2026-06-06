@@ -1,37 +1,35 @@
-
 "use client"
 
 import React, { useState } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Button } from "@/components/ui/button"
 import { Play, X } from "lucide-react"
-import { cn } from "@/lib/utils"
+
+const navLinks = [
+  { name: "Home", href: "#" },
+  { name: "About", href: "#about" },
+  { name: "Episodes", href: "#episodes" },
+  { name: "Categories", href: "#categories" },
+  { name: "Host", href: "#host" },
+  { name: "Contact", href: "#contact" }
+];
 
 export function GreetingScene() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const desktopHero = PlaceHolderImages.find(img => img.id === "hero-main") || PlaceHolderImages[0];
   const mobileHeroImage = "/mobile-version-updated.png";
 
-  const navLinks = [
-    "About Us",
-    "Media & Awards",
-    "Our Ventures",
-    "Blogs",
-    "Careers",
-    "Contact Us"
-  ];
-
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
-    <div className="relative w-full min-h-screen bg-black overflow-hidden">
+    <div id="home" className="relative w-full min-h-screen bg-black overflow-hidden">
       
       {/* Navigation */}
       <nav className="absolute top-0 left-0 w-full z-50 px-8 md:px-16 lg:px-24 py-10">
         <div className="flex items-center justify-between">
-          <div className="flex md:hidden items-center gap-4 group cursor-pointer">
+          <div className="flex items-center gap-4 group cursor-pointer">
             <div className="flex items-center justify-center">
               <div className="relative">
                 <div className="absolute inset-0 rounded-full bg-primary/40 animate-ping" />
@@ -63,20 +61,47 @@ export function GreetingScene() {
           <div className="hidden md:flex items-center gap-8 lg:gap-14">
             {navLinks.map((link, i) => (
               <motion.a
-                key={link}
-                href="#"
+                key={link.name}
+                href={link.href}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 * i, duration: 0.5 }}
                 className="relative text-white/30 hover:text-white text-[11px] font-bold tracking-[0.2em] transition-all duration-300 whitespace-nowrap uppercase group/link"
               >
-                {link}
+                {link.name}
                 <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary group-hover/link:w-full transition-all duration-300" />
               </motion.a>
             ))}
           </div>
         </div>
       </nav>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            className="fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center space-y-8 px-8 md:hidden"
+          >
+            {navLinks.map((link, i) => (
+              <motion.a
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * i }}
+                className="text-white text-3xl font-[800] tracking-tight uppercase hover:text-primary transition-colors"
+              >
+                {link.name}
+              </motion.a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* --- DESKTOP VERSION --- */}
       <div className="hidden md:flex relative w-full min-h-screen items-center">
@@ -122,7 +147,7 @@ export function GreetingScene() {
             >
               <Button 
                 size="lg"
-                className="bg-white hover:bg-white/90 text-black rounded-full px-8 h-12 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-2xl border-none"
+                className="bg-white hover:bg-white/90 text-black rounded-full px-8 h-12 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-[0_20px_50px_rgba(255,255,255,0.1)] border-none"
               >
                 <Play className="w-4 h-4 fill-current mr-2" />
                 Listen Now

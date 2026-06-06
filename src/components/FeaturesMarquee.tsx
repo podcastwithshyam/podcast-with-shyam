@@ -29,7 +29,7 @@ const Logo = ({ name }: { name: string }) => {
 
 export function FeaturesMarquee() {
   return (
-    <section className="relative w-full bg-black py-10 lg:py-16 overflow-hidden border-t border-white/5">
+    <section id="categories" className="relative w-full bg-black py-10 lg:py-16 overflow-hidden border-t border-white/5">
       <div className="flex flex-col items-center justify-center space-y-8">
         
         {/* Label */}
