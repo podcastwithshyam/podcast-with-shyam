@@ -1,10 +1,11 @@
 "use client"
 
-import React from "react"
+import React, { useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Quote, ArrowRight, Mail, UserPlus } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ContactDialog } from "@/components/ContactDialog"
 
 const highlights = [
   {
@@ -25,6 +26,10 @@ const highlights = [
 ];
 
 export function HostSection() {
+  const [activeDialog, setActiveDialog] = useState<"guest" | "contact" | null>(null);
+
+  const closeDialog = () => setActiveDialog(null);
+
   return (
     <section id="host" className="relative w-full bg-[#050505] py-24 lg:py-32 px-8 md:px-16 lg:px-24 overflow-hidden border-t border-white/5">
       <div className="max-w-screen-2xl mx-auto">
@@ -162,6 +167,7 @@ export function HostSection() {
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <Button 
               size="lg"
+              onClick={() => setActiveDialog("guest")}
               className="bg-[#0057FF] hover:bg-[#0057FF]/90 text-white rounded-full px-10 h-14 text-[12px] font-black uppercase tracking-[0.2em] transition-all group"
             >
               <UserPlus className="w-4 h-4 mr-2" />
@@ -171,6 +177,7 @@ export function HostSection() {
             <Button 
               variant="outline"
               size="lg"
+              onClick={() => setActiveDialog("contact")}
               className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-full px-10 h-14 text-[12px] font-black uppercase tracking-[0.2em] transition-all"
             >
               <Mail className="w-4 h-4 mr-2" />
@@ -178,6 +185,15 @@ export function HostSection() {
             </Button>
           </div>
         </div>
+
+        {/* Forms */}
+        {activeDialog && (
+          <ContactDialog 
+            isOpen={!!activeDialog} 
+            onClose={closeDialog} 
+            type={activeDialog} 
+          />
+        )}
 
       </div>
     </section>
