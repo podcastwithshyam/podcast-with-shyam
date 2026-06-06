@@ -1,3 +1,4 @@
+
 import { GreetingScene } from "@/components/GreetingScene"
 import { FeaturesMarquee } from "@/components/FeaturesMarquee"
 import { AboutSection } from "@/components/AboutSection"
@@ -6,6 +7,7 @@ import { ShowcaseSection } from "@/components/ShowcaseSection"
 import { FeaturedEpisodes } from "@/components/FeaturedEpisodes"
 import { HostSection } from "@/components/HostSection"
 import { FinalCTA } from "@/components/FinalCTA"
+import { Footer } from "@/components/Footer"
 
 export default function Home() {
   return (
@@ -18,6 +20,7 @@ export default function Home() {
       <HostSection />
       <FinalCTA />
       <ShowcaseSection />
+      <Footer />
     </main>
   )
 }
