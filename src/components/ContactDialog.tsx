@@ -56,11 +56,9 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
   useEffect(() => {
     if (!isOpen) return;
 
-    // Push a dummy state to history so we can catch the back button
     window.history.pushState({ contactDialogOpen: true }, "");
 
     const handlePopState = () => {
-      // If user presses back, close the dialog
       onClose();
     };
 
@@ -68,7 +66,6 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
-      // If the dialog was closed by UI (not back button), remove the history entry
       if (window.history.state?.contactDialogOpen) {
         window.history.back();
       }
@@ -94,55 +91,56 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[92vw] sm:max-w-[550px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[20px] sm:rounded-[32px] h-fit max-h-[90vh] [&>button]:hidden">
-        {/* Big Responsive Close Button (Top Right) */}
+      <DialogContent className="w-[94vw] sm:max-w-[600px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[24px] sm:rounded-[40px] h-fit max-h-[92vh] [&>button]:hidden shadow-2xl">
+        
+        {/* BIG SENSITIVE CLOSE BUTTON */}
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 z-[60] w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 group active:scale-90"
+          className="absolute top-5 right-5 z-[70] w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 group active:scale-90 touch-none shadow-lg"
           aria-label="Close dialog"
         >
-          <X className="w-5 h-5 transition-transform duration-500 group-hover:rotate-90" />
+          <X className="w-6 h-6 transition-transform duration-500 group-hover:rotate-90" />
         </button>
 
-        <ScrollArea className="w-full h-full max-h-[90vh]">
-          <div className="relative p-5 sm:p-8 lg:p-10">
-            {/* Atmosphere Background */}
-            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
+        <ScrollArea className="w-full h-full max-h-[92vh]">
+          <div className="relative p-6 sm:p-10 lg:p-12">
+            {/* Visual Flair */}
+            <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-80 h-80 bg-primary/20 rounded-full blur-[100px] pointer-events-none opacity-50" />
             
-            <DialogHeader className="relative z-10 mb-5 sm:mb-8 pr-12">
-              <div className="flex items-center gap-2 mb-2 sm:mb-4">
-                <div className="w-1 h-1 rounded-full bg-primary" />
-                <span className="text-primary text-[8px] sm:text-[10px] font-bold tracking-[0.4em] uppercase">
-                  {type === "guest" ? "INVITATION" : "GET IN TOUCH"}
+            <DialogHeader className="relative z-10 mb-8 sm:mb-12 pr-14">
+              <div className="flex items-center gap-2 mb-3 sm:mb-5">
+                <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                <span className="text-primary text-[10px] sm:text-[11px] font-black tracking-[0.5em] uppercase">
+                  {type === "guest" ? "INVITATION" : "CONNECT"}
                 </span>
               </div>
-              <DialogTitle className="text-xl sm:text-3xl lg:text-4xl font-[900] tracking-tight uppercase leading-none">
+              <DialogTitle className="text-2xl sm:text-4xl lg:text-5xl font-[900] tracking-tight uppercase leading-none mb-4">
                 {type === "guest" ? "Become A Guest" : "Contact Shyam"}
               </DialogTitle>
-              <DialogDescription className="text-white/40 text-[10px] sm:text-sm mt-2 sm:mt-4 leading-relaxed font-medium">
+              <DialogDescription className="text-white/50 text-xs sm:text-base leading-relaxed font-medium">
                 {type === "guest" 
-                  ? "Share your story and expertise with our community."
-                  : "Have a question or feedback? Let's talk."}
+                  ? "Share your unique story and expertise with our community."
+                  : "Have feedback or a specific inquiry? We're listening."}
               </DialogDescription>
             </DialogHeader>
 
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 sm:space-y-5 relative z-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
                       <FormItem className="space-y-1 sm:space-y-2">
-                        <FormLabel className="text-[8px] sm:text-[10px] font-black tracking-[0.2em] uppercase text-white/40">Name</FormLabel>
+                        <FormLabel className="text-[9px] sm:text-[11px] font-black tracking-[0.2em] uppercase text-white/30 ml-1">Name</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Your Name" 
+                            placeholder="John Doe" 
                             {...field} 
-                            className="bg-white/[0.03] border-white/10 focus:border-primary/50 rounded-xl h-10 sm:h-12 text-[11px] sm:text-sm"
+                            className="bg-white/[0.04] border-white/10 focus:border-primary/50 rounded-2xl h-11 sm:h-14 text-sm sm:text-base px-4 sm:px-5 transition-all"
                           />
                         </FormControl>
-                        <FormMessage className="text-[8px] sm:text-[10px]" />
+                        <FormMessage className="text-[10px] ml-1" />
                       </FormItem>
                     )}
                   />
@@ -151,35 +149,35 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
                     name="email"
                     render={({ field }) => (
                       <FormItem className="space-y-1 sm:space-y-2">
-                        <FormLabel className="text-[8px] sm:text-[10px] font-black tracking-[0.2em] uppercase text-white/40">Email</FormLabel>
+                        <FormLabel className="text-[9px] sm:text-[11px] font-black tracking-[0.2em] uppercase text-white/30 ml-1">Email</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Your Email" 
+                            placeholder="john@example.com" 
                             {...field} 
-                            className="bg-white/[0.03] border-white/10 focus:border-primary/50 rounded-xl h-10 sm:h-12 text-[11px] sm:text-sm"
+                            className="bg-white/[0.04] border-white/10 focus:border-primary/50 rounded-2xl h-11 sm:h-14 text-sm sm:text-base px-4 sm:px-5 transition-all"
                           />
                         </FormControl>
-                        <FormMessage className="text-[8px] sm:text-[10px]" />
+                        <FormMessage className="text-[10px] ml-1" />
                       </FormItem>
                     )}
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                   <FormField
                     control={form.control}
                     name="phone"
                     render={({ field }) => (
                       <FormItem className="space-y-1 sm:space-y-2">
-                        <FormLabel className="text-[8px] sm:text-[10px] font-black tracking-[0.2em] uppercase text-white/40">Phone</FormLabel>
+                        <FormLabel className="text-[9px] sm:text-[11px] font-black tracking-[0.2em] uppercase text-white/30 ml-1">Phone</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="+91 XXXXX XXXXX" 
+                            placeholder="+91 00000 00000" 
                             {...field} 
-                            className="bg-white/[0.03] border-white/10 focus:border-primary/50 rounded-xl h-10 sm:h-12 text-[11px] sm:text-sm"
+                            className="bg-white/[0.04] border-white/10 focus:border-primary/50 rounded-2xl h-11 sm:h-14 text-sm sm:text-base px-4 sm:px-5 transition-all"
                           />
                         </FormControl>
-                        <FormMessage className="text-[8px] sm:text-[10px]" />
+                        <FormMessage className="text-[10px] ml-1" />
                       </FormItem>
                     )}
                   />
@@ -188,15 +186,15 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
                     name="subject"
                     render={({ field }) => (
                       <FormItem className="space-y-1 sm:space-y-2">
-                        <FormLabel className="text-[8px] sm:text-[10px] font-black tracking-[0.2em] uppercase text-white/40">Subject</FormLabel>
+                        <FormLabel className="text-[9px] sm:text-[11px] font-black tracking-[0.2em] uppercase text-white/30 ml-1">Subject</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Subject" 
+                            placeholder="Reason for contact" 
                             {...field} 
-                            className="bg-white/[0.03] border-white/10 focus:border-primary/50 rounded-xl h-10 sm:h-12 text-[11px] sm:text-sm"
+                            className="bg-white/[0.04] border-white/10 focus:border-primary/50 rounded-2xl h-11 sm:h-14 text-sm sm:text-base px-4 sm:px-5 transition-all"
                           />
                         </FormControl>
-                        <FormMessage className="text-[8px] sm:text-[10px]" />
+                        <FormMessage className="text-[10px] ml-1" />
                       </FormItem>
                     )}
                   />
@@ -207,36 +205,35 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
                   name="message"
                   render={({ field }) => (
                     <FormItem className="space-y-1 sm:space-y-2">
-                      <FormLabel className="text-[8px] sm:text-[10px] font-black tracking-[0.2em] uppercase text-white/40">Message</FormLabel>
+                      <FormLabel className="text-[9px] sm:text-[11px] font-black tracking-[0.2em] uppercase text-white/30 ml-1">Message</FormLabel>
                       <FormControl>
                         <Textarea 
-                          placeholder="Tell us a bit more..." 
+                          placeholder="What would you like to share?" 
                           {...field} 
-                          className="bg-white/[0.03] border-white/10 focus:border-primary/50 rounded-xl min-h-[70px] sm:min-h-[100px] text-[11px] sm:text-sm resize-none"
+                          className="bg-white/[0.04] border-white/10 focus:border-primary/50 rounded-2xl min-h-[100px] sm:min-h-[140px] text-sm sm:text-base p-4 sm:p-5 resize-none transition-all"
                         />
                       </FormControl>
-                      <FormMessage className="text-[8px] sm:text-[10px]" />
+                      <FormMessage className="text-[10px] ml-1" />
                     </FormItem>
                   )}
                 />
 
-                <div className="pt-2 sm:pt-4 pb-1 sm:pb-2 flex flex-col gap-3">
+                <div className="pt-4 sm:pt-8 pb-4 flex flex-col gap-4">
                   <Button 
                     type="submit" 
-                    className="w-full bg-primary hover:bg-primary/90 text-white rounded-full h-11 sm:h-14 text-[10px] sm:text-[13px] font-black uppercase tracking-[0.2em] transition-all group shadow-[0_20px_40px_rgba(0,87,255,0.2)]"
+                    className="w-full bg-primary hover:bg-primary/90 text-white rounded-full h-12 sm:h-16 text-xs sm:text-base font-black uppercase tracking-[0.3em] transition-all group shadow-[0_20px_40px_rgba(0,87,255,0.25)]"
                   >
                     Send Message
-                    <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-2 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <Send className="w-4 h-4 sm:w-5 sm:h-5 ml-2 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </Button>
 
-                  {/* Secondary Close Button at bottom */}
                   <Button 
                     type="button"
                     variant="ghost"
                     onClick={onClose}
-                    className="w-full text-white/30 hover:text-white hover:bg-white/5 rounded-full h-10 sm:h-12 text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.3em] transition-all"
+                    className="w-full text-white/20 hover:text-white/60 hover:bg-white/5 rounded-full h-11 sm:h-14 text-[10px] sm:text-xs font-bold uppercase tracking-[0.4em] transition-all"
                   >
-                    Close Form
+                    Cancel & Close
                   </Button>
                 </div>
               </form>
