@@ -52,21 +52,17 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
     },
   })
 
-  // Update default subject when type changes
   useEffect(() => {
     form.setValue("subject", type === "guest" ? "Proposal to become a guest" : "General Inquiry");
   }, [type, form]);
 
-  // Handle back button to close form
   useEffect(() => {
     if (!isOpen) return;
 
-    // Push a custom state to the history
     const stateId = "contact-dialog-active";
     window.history.pushState({ stateId }, "");
 
     const handlePopState = (e: PopStateEvent) => {
-      // Close the dialog if the user navigated back
       onClose();
     };
 
@@ -74,8 +70,6 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
-      // If the component unmounts OR isOpen becomes false but the state is still in history (user clicked X or submit)
-      // then we must remove the custom history state to avoid breaking future "back" actions.
       if (window.history.state?.stateId === stateId) {
         window.history.back();
       }
@@ -101,7 +95,7 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[94vw] sm:max-w-[600px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[24px] sm:rounded-[40px] h-fit max-h-[92vh] [&>button]:hidden shadow-2xl">
+      <DialogContent className="w-[94vw] sm:max-w-[600px] bg-[#0A0A0A] border-white/10 text-white p-0 overflow-hidden rounded-[24px] sm:rounded-[40px] h-[90vh] max-h-[90vh] flex flex-col [&>button]:hidden shadow-2xl">
         
         {/* BIG SENSITIVE CLOSE BUTTON */}
         <button 
@@ -112,9 +106,8 @@ export function ContactDialog({ isOpen, onClose, type }: ContactDialogProps) {
           <X className="w-6 h-6 transition-transform duration-500 group-hover:rotate-90" />
         </button>
 
-        <ScrollArea className="w-full h-full max-h-[92vh]">
+        <ScrollArea className="flex-1 w-full">
           <div className="relative p-6 sm:p-10 lg:p-12">
-            {/* Visual Flair */}
             <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-80 h-80 bg-primary/20 rounded-full blur-[100px] pointer-events-none opacity-50" />
             
             <DialogHeader className="relative z-10 mb-8 sm:mb-12 pr-14">
