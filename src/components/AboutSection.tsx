@@ -2,7 +2,7 @@
 "use client"
 
 import React from "react"
-import { Mic, Users, Target, Headphones, User, Play, ArrowRight } from "lucide-react"
+import { Mic, Users, Target, Compass, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const features = [
@@ -20,30 +20,30 @@ const features = [
   }
 ];
 
-const stats = [
-  {
-    icon: <Headphones className="w-5 h-5 text-primary" />,
-    number: "100+",
-    label: "EPISODES",
-    description: "Real conversations and counting."
-  },
-  {
-    icon: <User className="w-5 h-5 text-primary" />,
-    number: "50+",
-    label: "GUESTS",
-    description: "Leaders, experts and changemakers."
-  },
-  {
-    icon: <Play className="w-5 h-5 text-primary" />,
-    number: "25K+",
-    label: "LISTENERS",
-    description: "A growing community that trusts our voice."
-  },
+const pillars = [
   {
     icon: <Mic className="w-5 h-5 text-primary" />,
-    number: "1",
-    label: "MISSION",
-    description: "Inform, create awareness and drive positive change."
+    title: "MEANINGFUL",
+    label: "CONVERSATIONS",
+    description: "Real discussions that inform, inspire and create awareness."
+  },
+  {
+    icon: <Users className="w-5 h-5 text-primary" />,
+    title: "KNOWLEDGE",
+    label: "SHARING",
+    description: "Bringing expert insights and valuable experiences to a wider audience."
+  },
+  {
+    icon: <Target className="w-6 h-6 text-primary" />,
+    title: "COMMUNITY",
+    label: "IMPACT",
+    description: "Highlighting stories and people creating positive change."
+  },
+  {
+    icon: <Compass className="w-5 h-5 text-primary" />,
+    title: "PURPOSE-DRIVEN",
+    label: "CONTENT",
+    description: "Every episode is created to deliver value and spark meaningful thought."
   }
 ];
 
@@ -73,14 +73,16 @@ export function AboutSection() {
             <p className="text-white/40 text-base md:text-lg font-medium max-w-md leading-relaxed">
               Podcast With Shyam is a platform for real conversations on politics, governance, society and the issues that shape our country.
             </p>
-            <Button 
-              variant="outline"
-              size="lg"
-              className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-none px-6 h-12 text-[12px] font-bold uppercase tracking-widest transition-all group mt-4"
-            >
-              Listen to Episodes
-              <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
-            </Button>
+            <div className="pt-4">
+              <Button 
+                variant="outline"
+                size="lg"
+                className="border-white/10 hover:border-white/30 text-white bg-transparent rounded-none px-6 h-12 text-[12px] font-bold uppercase tracking-widest transition-all group"
+              >
+                Listen to Episodes
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
           </div>
 
           {/* Right Column: Feature List */}
@@ -101,24 +103,24 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Bottom Stats Card */}
+        {/* Bottom Pillars Card */}
         <div className="mt-16 lg:mt-24 p-8 lg:p-14 border border-white/5 rounded-2xl bg-[#050505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {stats.map((stat, idx) => (
+            {pillars.map((item, idx) => (
               <div key={idx} className="space-y-4">
                 <div className="mb-4 opacity-80">
-                  {stat.icon}
+                  {item.icon}
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-white text-4xl lg:text-5xl font-[800] tracking-tight">
-                    {stat.number}
+                  <h3 className="text-white text-2xl lg:text-3xl font-[800] tracking-tight">
+                    {item.title}
                   </h3>
                   <p className="text-white/30 text-[9px] font-black tracking-[0.25em] uppercase">
-                    {stat.label}
+                    {item.label}
                   </p>
                 </div>
                 <p className="text-white/40 text-[14px] font-medium leading-relaxed max-w-[200px]">
-                  {stat.description}
+                  {item.description}
                 </p>
               </div>
             ))}
