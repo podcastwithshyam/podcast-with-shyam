@@ -1,3 +1,4 @@
+
 "use client"
 
 import React, { useState } from "react"
@@ -21,6 +22,8 @@ export function GreetingScene() {
   const mobileHeroImage = "/mobile-version-updated.png";
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const youtubeUrl = "https://www.youtube.com/@podcastwithshyam7";
 
   return (
     <div id="home" className="relative w-full min-h-screen bg-black overflow-hidden">
@@ -146,13 +149,15 @@ export function GreetingScene() {
               transition={{ duration: 0.8, delay: 0.8 }}
               className="flex items-center gap-6 pt-10"
             >
-              <Button 
-                size="lg"
-                className="bg-white hover:bg-white/90 text-black rounded-full px-8 h-12 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-[0_20px_50px_rgba(255,255,255,0.1)] border-none"
-              >
-                <Play className="w-4 h-4 fill-current mr-2" />
-                Listen Now
-              </Button>
+              <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+                <Button 
+                  size="lg"
+                  className="bg-white hover:bg-white/90 text-black rounded-full px-8 h-12 text-[13px] font-bold transition-all hover:scale-105 active:scale-95 shadow-[0_20px_50px_rgba(255,255,255,0.1)] border-none"
+                >
+                  <Play className="w-4 h-4 fill-current mr-2" />
+                  Listen Now
+                </Button>
+              </a>
             </motion.div>
           </div>
         </div>
@@ -191,12 +196,14 @@ export function GreetingScene() {
             transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col items-center gap-6"
           >
-            <Button 
-              className="bg-white text-black rounded-full px-12 h-14 text-[14px] font-[800] shadow-2xl transition-all active:scale-95 border-none"
-            >
-              <Play className="w-4 h-4 fill-current mr-2" />
-              Listen Now
-            </Button>
+            <a href={youtubeUrl} target="_blank" rel="noopener noreferrer">
+              <Button 
+                className="bg-white text-black rounded-full px-12 h-14 text-[14px] font-[800] shadow-2xl transition-all active:scale-95 border-none"
+              >
+                <Play className="w-4 h-4 fill-current mr-2" />
+                Listen Now
+              </Button>
+            </a>
           </motion.div>
         </div>
       </div>
