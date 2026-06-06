@@ -152,7 +152,7 @@ export function GreetingScene() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="space-y-4 mb-12"
           >
-            <h1 className="text-white text-[2.75rem] font-[800] tracking-[-0.05em] leading-[1.05] uppercase drop-shadow-2xl">
+            <h1 className="text-white text-[2.25rem] font-[800] tracking-[-0.05em] leading-[1.05] uppercase drop-shadow-2xl">
               Real <br />
               conversations. <br />
               That matter<span className="text-primary">.</span>
