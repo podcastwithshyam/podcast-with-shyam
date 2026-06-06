@@ -2,7 +2,7 @@
 "use client"
 
 import React from "react"
-import { Mic, Users, Target, Compass, ArrowRight } from "lucide-react"
+import { Mic, Users, Target, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const features = [
@@ -17,33 +17,6 @@ const features = [
   {
     icon: <Target className="w-6 h-6 text-primary" />,
     text: "Our goal is simple — to inform, create awareness and spark meaningful conversations for a better tomorrow."
-  }
-];
-
-const pillars = [
-  {
-    icon: <Mic className="w-5 h-5 text-primary" />,
-    title: "MEANINGFUL",
-    label: "CONVERSATIONS",
-    description: "Real discussions that inform, inspire and create awareness."
-  },
-  {
-    icon: <Users className="w-5 h-5 text-primary" />,
-    title: "KNOWLEDGE",
-    label: "SHARING",
-    description: "Bringing expert insights and valuable experiences to a wider audience."
-  },
-  {
-    icon: <Target className="w-6 h-6 text-primary" />,
-    title: "COMMUNITY",
-    label: "IMPACT",
-    description: "Highlighting stories and people creating positive change."
-  },
-  {
-    icon: <Compass className="w-5 h-5 text-primary" />,
-    title: "PURPOSE-DRIVEN",
-    label: "CONTENT",
-    description: "Every episode is created to deliver value and spark meaningful thought."
   }
 ];
 
@@ -98,32 +71,6 @@ export function AboutSection() {
                 <p className="text-white/60 text-base lg:text-lg leading-relaxed font-medium">
                   {feature.text}
                 </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Pillars Card */}
-        <div className="mt-16 lg:mt-24 p-8 lg:p-14 border border-white/5 rounded-2xl bg-[#050505] shadow-[0_40px_100px_-20px_rgba(0,0,0,0.5)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {pillars.map((item, idx) => (
-              <div key={idx} className="space-y-6 flex flex-col items-start text-left">
-                <div className="opacity-80">
-                  {item.icon}
-                </div>
-                <div className="space-y-2">
-                  <div className="flex flex-col">
-                    <h3 className="text-white text-2xl lg:text-3xl font-[800] tracking-tight leading-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-primary text-[10px] font-black tracking-[0.2em] uppercase mt-1">
-                      {item.label}
-                    </p>
-                  </div>
-                  <p className="text-white/40 text-[13px] font-medium leading-relaxed max-w-[240px]">
-                    {item.description}
-                  </p>
-                </div>
               </div>
             ))}
           </div>
